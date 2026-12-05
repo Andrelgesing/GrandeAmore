@@ -393,7 +393,9 @@ function renderMatch(match, standings, gridId) {
     card.append(heading, pitch); grid.append(card);
   });
 }
+const november22Standings = [{team: 1, points: 3, champions: true}, {team: 2, points: 0}];
 const november22Match = {
+  date: '2026-11-22',
   roles: ['ST', 'ST', 'CM', 'CM', 'CB', 'CB', 'CB', 'GK'],
   teams: [
     ['Shahrom', 'Hay', 'gabi', 'Frederik', 'Giorgios', 'Paolo', 'Alexandre', 'Iacob'],
@@ -404,7 +406,7 @@ const november22Match = {
 };
 
 function renderMatches() {
-  renderMatch(november22Match, [{ team: 1, points: null }, { team: 2, points: null }], 'november-22-teams');
+  renderMatch(november22Match, november22Standings, 'november-22-teams');
   renderMatch(november8Match, november8Standings, 'november-8-teams');
   renderMatch(currentMatch, [...currentMatchStandings].reverse(), 'match-teams');
 }

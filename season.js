@@ -1,5 +1,5 @@
 // Season entries reuse the approved lineups, team points and Stats contributions.
-const seasonFixtures = [{
+const seasonFixtures = [{date: november22Match.date, teams: november22Match.teams, standings: november22Standings, goals: [], assists: [], matchesPlayed: 1}, {
   date: sundayMatch.date,
   teams: sundayMatch.teams,
   standings: matchStandings,
