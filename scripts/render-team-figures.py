@@ -108,10 +108,10 @@ def draw_player(image, player, role, captain, cx, cy, name_width, show_ratings):
         draw.text((cx, cy + 124), f"from {position}", font=font(13), fill="#dfebe2", anchor="mt")
 
 
-def draw_team(image, team, index, x, y, show_ratings):
+def draw_team(image, team, index, x, y, show_ratings, extra_height=0):
     width = CARD_WIDTH
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((x, y, x + width, y + 910), radius=16, fill="white")
+    draw.rounded_rectangle((x, y, x + width, y + 910 + extra_height), radius=16, fill="white")
     draw.rounded_rectangle((x, y, x + width, y + 8), radius=3, fill=TEAM_COLORS[index])
     draw.text((x + 22, y + 22), team["name"], font=font(26, True), fill=DARK_GREEN)
     if show_ratings:
@@ -138,6 +138,19 @@ def draw_team(image, team, index, x, y, show_ratings):
         for column, player in enumerate(row, 1):
             draw_player(image, player, role, team.get("captain"), x + spacing * column,
                         pitch_top + offset + 48, spacing - 10, show_ratings)
+    substitutes = team.get("substitutes", [])
+    if substitutes:
+        draw.line((x + 22, y + 913, x + width - 22, y + 913), fill="#dce4dc", width=2)
+        draw.text((x + 22, y + 925), "SUBSTITUTE / ROTATION", font=font(19, True), fill=DARK_GREEN)
+        draw.rounded_rectangle((x + 10, y + 950, x + width - 10, y + 1120),
+                               radius=10, fill="#286344")
+        spacing = width / (len(substitutes) + 1)
+        for column, player in enumerate(substitutes, 1):
+            draw_player(image, player, player["role"], None, x + spacing * column,
+                        y + 1000, spacing - 10, show_ratings)
+        if team.get("substituteNote"):
+            draw.text((x + width - 22, y + 928), team["substituteNote"],
+                      font=font(16), fill=MUTED, anchor="rt")
 
 
 def read_teams(data, lineup_path):
@@ -150,7 +163,7 @@ def read_teams(data, lineup_path):
     for number, team in enumerate(teams, 1):
         team.setdefault("name", f"Team {number}")
         members = []
-        for entry in team["members"]:
+        for entry in team["members"] + team.get("substitutes", []):
             player = {**entry.get("player", entry), "role": entry["role"]}
             name = player["name"]
             if not name or name in seen:
@@ -164,9 +177,11 @@ def read_teams(data, lineup_path):
             members.append(player)
         if not members:
             raise ValueError(f"{team['name']} requires at least one player.")
-        if team.get("captain") and team["captain"] not in {player["name"] for player in members}:
+        if team.get("captain") and team["captain"] not in {player["name"] for player in members[:len(team["members"])]}:
             raise ValueError(f"The captain is missing from {team['name']}.")
-        team["members"] = members
+        starter_count = len(team["members"])
+        team["members"] = members[:starter_count]
+        team["substitutes"] = members[starter_count:]
     return teams
 
 
@@ -240,7 +255,9 @@ def render(lineup, output, subtitle, results_path):
     if subtitle is None and revision is not None:
         subtitle = f"Elo snapshot #{revision}"
 
-    height = 1130 if len(teams) <= 2 else 2050
+    extra_height = 220 if any(team.get("substitutes") for team in teams) else 0
+    row_step = 930 + extra_height
+    height = (1130 if len(teams) <= 2 else 2050) + extra_height * ((len(teams) + 1) // 2)
     board = Image.new("RGB", (BOARD_WIDTH, height), BACKGROUND)
     draw = ImageDraw.Draw(board)
     draw.text((40, 28), f"{fixture_type.upper()} · {date_label.upper()}", font=font(31, True), fill=DARK_GREEN)
@@ -249,14 +266,16 @@ def render(lineup, output, subtitle, results_path):
     draw.text((35, height - 40), LEGEND, font=font(18), fill=MUTED)
     output.mkdir(parents=True, exist_ok=True)
     for index, team in enumerate(teams):
-        x, y = 30 + (index % 2) * 680, 125 + (index // 2) * 930
-        draw_team(board, team, index, x, y, data.get("showRatings", True))
-        single = Image.new("RGB", (SINGLE_WIDTH, SINGLE_HEIGHT), BACKGROUND)
-        single.paste(board.crop((x - 15, y - 15, x + 665, y + 925)), (0, 0))
-        ImageDraw.Draw(single).text((20, 950), f"{date_label} · {LEGEND}", font=font(18), fill=MUTED)
+        x, y = 30 + (index % 2) * 680, 125 + (index // 2) * row_step
+        draw_team(board, team, index, x, y, data.get("showRatings", True), extra_height)
+        single = Image.new("RGB", (SINGLE_WIDTH, SINGLE_HEIGHT + extra_height), BACKGROUND)
+        single.paste(board.crop((x - 15, y - 15, x + 665, y + 925 + extra_height)), (0, 0))
+        ImageDraw.Draw(single).text((20, 950 + extra_height), f"{date_label} · {LEGEND}", font=font(18), fill=MUTED)
         single.save(output / f"team-{index + 1}.png")
     board.save(output / "all-teams.png")
-    names = escape("; ".join(f"{team['name']}: " + ", ".join(p["name"] for p in team["members"]) for team in teams))
+    names = escape("; ".join(f"{team['name']}: " + ", ".join(p["name"] for p in team["members"])
+                            + ("; substitutes: " + ", ".join(p["name"] for p in team["substitutes"]) if team["substitutes"] else "")
+                            for team in teams))
     title = escape(f"{fixture_type} · {date_label}")
     (output / "index.html").write_text(f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

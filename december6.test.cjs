@@ -7,6 +7,8 @@ const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8');
 test('December 6 draft keeps all 17 players, linked pair, opposite keepers and balanced defensive rotation', () => {
   const fixture = JSON.parse(read('assets/teams/2026-12-06/lineups.json'));
   const [a, b] = fixture.teams;
+  assert.equal(a.captain, 'Giorgios');
+  assert.equal(b.captain, 'Shahrom');
   const names = team => team.members.map(p => p.name);
   const everyone = [...a.members, ...b.members, ...b.substitutes];
   assert.equal(fixture.status, 'draft');

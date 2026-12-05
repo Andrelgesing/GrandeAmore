@@ -37,7 +37,7 @@
     "after16": "Jack leaves; the other 16 players continue 8 versus 8."
   },
   "balance": {
-    "method": "Exhaustive search over natural-position teams; minimize worst Elo gap while Jack rotates through Team 2 defenders, then baseline gap. No captains assigned.",
+    "method": "Exhaustive search over natural-position teams; minimize worst Elo gap while Jack rotates through Team 2 defenders, then baseline gap.",
     "candidateCount": 720,
     "startingAverageGap": 4.0,
     "worstAverageGapWithRotation": 6.375
@@ -110,7 +110,8 @@
           "elo": 1148,
           "legendary": false
         }
-      ]
+      ],
+      "captain": "Giorgios"
     },
     {
       "team": 2,
@@ -191,7 +192,9 @@
           "legendary": false,
           "photo": "players/jack.jpg"
         }
-      ]
+      ],
+      "captain": "Shahrom",
+      "substituteNote": "Before 16:00"
     }
   ]
 }
