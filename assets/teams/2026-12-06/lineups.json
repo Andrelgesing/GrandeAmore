@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-06",
+  "type": "Match",
+  "status": "draft",
+  "revision": 2714,
+  "snapshotCapturedAt": "2026-12-05T22:25:48.707225+00:00",
+  "subtitle": "15:00 \u00b7 Draft \u00b7 Team 2: Jack rotates before 16:00",
+  "pairs": [
+    [
+      "Alexandros",
+      "Othon"
+    ]
+  ],
+  "opponents": [
+    [
+      "Andre",
+      "AlexG"
+    ]
+  ],
+  "newPlayers": {
+    "Othon": {
+      "position": "CM",
+      "elo": 1000,
+      "stars": 3
+    }
+  },
+  "formation": "1 GK, 3 CB, 2 CM, 2 ST per team",
+  "rotation": {
+    "team": 2,
+    "player": "Jack",
+    "availableBefore": "16:00",
+    "with": [
+      "Darius",
+      "Teodor",
+      "Baraa"
+    ],
+    "after16": "Jack leaves; the other 16 players continue 8 versus 8."
+  },
+  "balance": {
+    "method": "Exhaustive search over natural-position teams; minimize worst Elo gap while Jack rotates through Team 2 defenders, then baseline gap. No captains assigned.",
+    "candidateCount": 720,
+    "startingAverageGap": 4.0,
+    "worstAverageGapWithRotation": 6.375
+  },
+  "teams": [
+    {
+      "team": 1,
+      "name": "Team 1",
+      "averageElo": 1118.0,
+      "members": [
+        {
+          "name": "AlexG",
+          "role": "GK",
+          "position": "GK",
+          "elo": 1191,
+          "legendary": false,
+          "photo": "players/alexg.jpg"
+        },
+        {
+          "name": "Ali",
+          "role": "ST",
+          "position": "ST/CB",
+          "elo": 1062,
+          "legendary": false,
+          "photo": "players/ali.jpg"
+        },
+        {
+          "name": "Hay",
+          "role": "ST",
+          "position": "ST/CM",
+          "elo": 1092,
+          "legendary": false,
+          "photo": "players/hay.jpg"
+        },
+        {
+          "name": "Loay",
+          "role": "CM",
+          "position": "CM/ST",
+          "elo": 1263,
+          "legendary": false,
+          "photo": "players/loay.jpg"
+        },
+        {
+          "name": "Othon",
+          "role": "CM",
+          "position": "CM",
+          "elo": 1000,
+          "legendary": false
+        },
+        {
+          "name": "Giorgios",
+          "role": "CB",
+          "position": "CB",
+          "elo": 1230,
+          "legendary": true,
+          "photo": "players/giorgios.jpg"
+        },
+        {
+          "name": "Johny",
+          "role": "CB",
+          "position": "CB",
+          "elo": 958,
+          "legendary": false,
+          "photo": "players/johny.jpg"
+        },
+        {
+          "name": "Alexandros",
+          "role": "CB",
+          "position": "CB",
+          "elo": 1148,
+          "legendary": false
+        }
+      ]
+    },
+    {
+      "team": 2,
+      "name": "Team 2",
+      "averageElo": 1122.0,
+      "members": [
+        {
+          "name": "Andre",
+          "role": "GK",
+          "position": "GK",
+          "elo": 1295,
+          "legendary": false,
+          "photo": "players/andre.jpg"
+        },
+        {
+          "name": "Shahrom",
+          "role": "ST",
+          "position": "ST",
+          "elo": 1078,
+          "legendary": true,
+          "photo": "players/shahrom.jpg"
+        },
+        {
+          "name": "Lucas",
+          "role": "ST",
+          "position": "ST/CM",
+          "elo": 1311,
+          "legendary": false,
+          "photo": "players/lucas.jpg"
+        },
+        {
+          "name": "Omar",
+          "role": "CM",
+          "position": "CM",
+          "elo": 861,
+          "legendary": false,
+          "photo": "players/omar.jpg"
+        },
+        {
+          "name": "fabian",
+          "role": "CM",
+          "position": "CM",
+          "elo": 1233,
+          "legendary": false,
+          "photo": "players/fabian.jpg"
+        },
+        {
+          "name": "Darius",
+          "role": "CB",
+          "position": "CB",
+          "elo": 1026,
+          "legendary": false,
+          "photo": "players/darius.jpg"
+        },
+        {
+          "name": "Teodor",
+          "role": "CB",
+          "position": "CB/CM",
+          "elo": 1047,
+          "legendary": false,
+          "photo": "players/Teodor.jpg"
+        },
+        {
+          "name": "Baraa",
+          "role": "CB",
+          "position": "CB",
+          "elo": 1125,
+          "legendary": false,
+          "photo": "players/baraa.jpg"
+        }
+      ],
+      "substitutes": [
+        {
+          "name": "Jack",
+          "role": "CB",
+          "position": "CB",
+          "elo": 1042,
+          "legendary": false,
+          "photo": "players/jack.jpg"
+        }
+      ]
+    }
+  ]
+}

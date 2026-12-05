@@ -51,7 +51,8 @@ const roster = [
   ['Frederik', 'CM', 1000],
   ['Ikhsan', 'CB', 1000],
   ['Luc', 'ST', 1000],
-  ['Christoph', 'CM', 1000]
+  ['Christoph', 'CM', 1000],
+  ['Othon', 'CM', 1000]
 ];
 let ratingState = {};
 try { if (!RATINGS_API) ratingState = JSON.parse(localStorage.getItem('grande-amore-ratings') || '{}') || {}; } catch (_) {}
