@@ -351,7 +351,7 @@ function renderMatch(match, standings, gridId) {
   matchFingerprints.set(gridId, fingerprint);
   grid.replaceChildren();
   if (substitute) {
-    document.querySelector('#november-8-bench').replaceChildren(matchPlayer({ player: substitute }, match, []));
+    document.querySelector('#' + (match.benchId || 'november-8-bench')).replaceChildren(matchPlayer({ player: substitute }, match, []));
   }
   standings.forEach(standing => {
     const index = standing.team - 1;
@@ -405,7 +405,20 @@ const november22Match = {
   mvp: 'fabian'
 };
 
+const december6Match = {
+  date: '2026-12-06',
+  roles: ['ST', 'ST', 'CM', 'CM', 'CB', 'CB', 'CB', 'GK'],
+  teams: [
+    ['Ali', 'Hay', 'Loay', 'Othon', 'Giorgios', 'Johny', 'Alexandros', 'AlexG'],
+    ['Shahrom', 'Lucas', 'Omar', 'fabian', 'Darius', 'Teodor', 'Baraa', 'Andre']
+  ],
+  captains: ['Giorgios', 'Shahrom'],
+  bench: 'Jack',
+  benchId: 'december-6-bench'
+};
+
 function renderMatches() {
+  renderMatch(december6Match, [{ team: 1, points: null }, { team: 2, points: null }], 'december-6-teams');
   renderMatch(november22Match, november22Standings, 'november-22-teams');
   renderMatch(november8Match, november8Standings, 'november-8-teams');
   renderMatch(currentMatch, [...currentMatchStandings].reverse(), 'match-teams');

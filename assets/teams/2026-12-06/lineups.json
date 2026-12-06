@@ -1,10 +1,10 @@
 {
   "date": "2026-12-06",
   "type": "Match",
-  "status": "draft",
+  "status": "published",
   "revision": 2714,
   "snapshotCapturedAt": "2026-12-05T22:25:48.707225+00:00",
-  "subtitle": "15:00 \u00b7 Draft \u00b7 Team 2: Jack rotates before 16:00",
+  "subtitle": "15:00 \u00b7 Team 2: Jack rotates before 16:00",
   "pairs": [
     [
       "Alexandros",
@@ -85,7 +85,8 @@
           "role": "CM",
           "position": "CM",
           "elo": 1000,
-          "legendary": false
+          "legendary": false,
+          "photo": "players/othon.jpg"
         },
         {
           "name": "Giorgios",

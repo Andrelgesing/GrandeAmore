@@ -4,14 +4,14 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8');
 
-test('December 6 draft keeps all 17 players, linked pair, opposite keepers and balanced defensive rotation', () => {
+test('December 6 fixture keeps all 17 players, linked pair, opposite keepers and balanced defensive rotation', () => {
   const fixture = JSON.parse(read('assets/teams/2026-12-06/lineups.json'));
   const [a, b] = fixture.teams;
   assert.equal(a.captain, 'Giorgios');
   assert.equal(b.captain, 'Shahrom');
   const names = team => team.members.map(p => p.name);
   const everyone = [...a.members, ...b.members, ...b.substitutes];
-  assert.equal(fixture.status, 'draft');
+  assert.equal(fixture.status, 'published');
   assert.equal(fixture.date, '2026-12-06');
   assert.equal(everyone.length, 17);
   assert.equal(new Set(everyone.map(p => p.name)).size, 17);
@@ -45,6 +45,7 @@ test('Othon starts as CM with three stars and migrates once without resetting ex
   assert.equal(player.position, 'CM');
   assert.equal(player.elo, 1000);
   assert.equal(player.rating, 3);
+  assert.equal(player.photo, 'players/othon.jpg');
   assert(duelEligible('Othon'));
   const ratings = JSON.parse(vm.runInNewContext(source.split('// Keep membership')[0] + '\nJSON.stringify(seed)'));
   delete ratings.Othon;
