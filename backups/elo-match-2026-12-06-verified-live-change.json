@@ -1,0 +1,747 @@
+{
+  "date": "2026-12-06",
+  "verification": "Read-only public ratings snapshots before and after deployment; not an export of the internal Durable Object audit.",
+  "verifiedAt": "2026-12-06T18:19:46.047278+00:00",
+  "beforeRevision": 2714,
+  "revision": 2715,
+  "adjustments": {
+    "AlexG": 0,
+    "Ali": 0,
+    "Hay": 0,
+    "Loay": 0,
+    "Othon": 0,
+    "Giorgios": 0,
+    "Johny": 0,
+    "Alexandros": 0,
+    "Andre": 0,
+    "Shahrom": 20,
+    "Lucas": 0,
+    "Omar": 0,
+    "fabian": 0,
+    "Darius": 0,
+    "Teodor": 0,
+    "Baraa": 0,
+    "Jack": 0
+  },
+  "seasonPoints": {
+    "AlexG": 3,
+    "Ali": 3,
+    "Hay": 3,
+    "Loay": 3,
+    "Othon": 3,
+    "Giorgios": 3,
+    "Johny": 3,
+    "Alexandros": 3,
+    "Andre": 3,
+    "Shahrom": 6,
+    "Lucas": 3,
+    "Omar": 3,
+    "fabian": 3,
+    "Darius": 3,
+    "Teodor": 3,
+    "Baraa": 3,
+    "Jack": 3
+  },
+  "beforeRatings": {
+    "AlexG": {
+      "elo": 1191,
+      "legendary": false
+    },
+    "Andre": {
+      "elo": 1295,
+      "legendary": false
+    },
+    "Darius": {
+      "elo": 1026,
+      "legendary": false
+    },
+    "fabian": {
+      "elo": 1233,
+      "legendary": false
+    },
+    "Enil": {
+      "elo": 1432,
+      "legendary": true
+    },
+    "gabi": {
+      "elo": 1177,
+      "legendary": false
+    },
+    "Daniel": {
+      "elo": 1421,
+      "legendary": true
+    },
+    "Levi": {
+      "elo": 1045,
+      "legendary": false
+    },
+    "Samu": {
+      "elo": 1233,
+      "legendary": false
+    },
+    "Dejan": {
+      "elo": 786,
+      "legendary": false
+    },
+    "Jack": {
+      "elo": 1042,
+      "legendary": false
+    },
+    "Ali": {
+      "elo": 1062,
+      "legendary": false
+    },
+    "Omar": {
+      "elo": 861,
+      "legendary": false
+    },
+    "Baraa": {
+      "elo": 1125,
+      "legendary": false
+    },
+    "Takunda": {
+      "elo": 930,
+      "legendary": false
+    },
+    "Danilo": {
+      "elo": 1115,
+      "legendary": false
+    },
+    "Andreeas": {
+      "elo": 1032,
+      "legendary": false
+    },
+    "davideb": {
+      "elo": 1213,
+      "legendary": false
+    },
+    "Nikita": {
+      "elo": 1293,
+      "legendary": false
+    },
+    "Iacob": {
+      "elo": 1003,
+      "legendary": false
+    },
+    "Damien": {
+      "elo": 893,
+      "legendary": false
+    },
+    "Valentin": {
+      "elo": 856,
+      "legendary": false
+    },
+    "Milan": {
+      "elo": 793,
+      "legendary": false
+    },
+    "Mohamed": {
+      "elo": 934,
+      "legendary": false
+    },
+    "Paolo (pac)": {
+      "elo": 809,
+      "legendary": false
+    },
+    "@Fabien Vjaceslavs": {
+      "elo": 889,
+      "legendary": false
+    },
+    "Lucas": {
+      "elo": 1311,
+      "legendary": false
+    },
+    "@~\u2744\ufe0f": {
+      "elo": 798,
+      "legendary": false
+    },
+    "Shahrom": {
+      "elo": 1078,
+      "legendary": true
+    },
+    "Loay": {
+      "elo": 1263,
+      "legendary": false
+    },
+    "Hay": {
+      "elo": 1092,
+      "legendary": false
+    },
+    "Giorgios": {
+      "elo": 1230,
+      "legendary": true
+    },
+    "Manuel": {
+      "elo": 991,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Momo": {
+      "elo": 843,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alexander": {
+      "elo": 1015,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Mostafa": {
+      "elo": 956,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Johny": {
+      "elo": 958,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ronaldo": {
+      "elo": 961,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Leandro": {
+      "elo": 880,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Chris": {
+      "elo": 1042,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Marco": {
+      "elo": 1028,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Martin": {
+      "elo": 1069,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "David": {
+      "elo": 1019,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Yahya": {
+      "elo": 1018,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Vasilis": {
+      "elo": 908,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Raul": {
+      "elo": 1054,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Inca": {
+      "elo": 1138,
+      "legendary": true,
+      "calibrationDuels": 10
+    },
+    "Carlo": {
+      "elo": 875,
+      "legendary": false,
+      "calibrationDuels": 2
+    },
+    "Leo": {
+      "elo": 960,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Obaida": {
+      "elo": 953,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ahmad": {
+      "elo": 1020,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Mauro": {
+      "elo": 1000,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "3rd GK": {
+      "elo": 1070,
+      "legendary": false,
+      "calibrationDuels": 1
+    },
+    "Steve Alex": {
+      "elo": 745,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Omar Johny": {
+      "elo": 960,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Ahmed": {
+      "elo": 970,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Wesam": {
+      "elo": 980,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Teodor": {
+      "elo": 1047,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Luka": {
+      "elo": 988,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Omar B": {
+      "elo": 951,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alexandros": {
+      "elo": 1148,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Cedo": {
+      "elo": 920,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ali K": {
+      "elo": 844,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Vadim": {
+      "elo": 1045,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Laurenz": {
+      "elo": 931,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Saad": {
+      "elo": 913,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5": {
+      "elo": 1001,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Davide Polli": {
+      "elo": 1331,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Philipp": {
+      "elo": 1086,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ado": {
+      "elo": 797,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alex (Samuel)": {
+      "elo": 830,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Frederik": {
+      "elo": 1067,
+      "legendary": false,
+      "calibrationDuels": 6
+    },
+    "Ikhsan": {
+      "elo": 966,
+      "legendary": false,
+      "calibrationDuels": 7
+    },
+    "Luc": {
+      "elo": 1070,
+      "legendary": false,
+      "calibrationDuels": 7
+    },
+    "Christoph": {
+      "elo": 961,
+      "legendary": false,
+      "calibrationDuels": 1
+    },
+    "Othon": {
+      "elo": 1000,
+      "legendary": false,
+      "calibrationDuels": 0
+    }
+  },
+  "afterRatings": {
+    "AlexG": {
+      "elo": 1191,
+      "legendary": false
+    },
+    "Andre": {
+      "elo": 1295,
+      "legendary": false
+    },
+    "Darius": {
+      "elo": 1026,
+      "legendary": false
+    },
+    "fabian": {
+      "elo": 1233,
+      "legendary": false
+    },
+    "Enil": {
+      "elo": 1432,
+      "legendary": true
+    },
+    "gabi": {
+      "elo": 1177,
+      "legendary": false
+    },
+    "Daniel": {
+      "elo": 1421,
+      "legendary": true
+    },
+    "Levi": {
+      "elo": 1045,
+      "legendary": false
+    },
+    "Samu": {
+      "elo": 1233,
+      "legendary": false
+    },
+    "Dejan": {
+      "elo": 786,
+      "legendary": false
+    },
+    "Jack": {
+      "elo": 1042,
+      "legendary": false
+    },
+    "Ali": {
+      "elo": 1062,
+      "legendary": false
+    },
+    "Omar": {
+      "elo": 861,
+      "legendary": false
+    },
+    "Baraa": {
+      "elo": 1125,
+      "legendary": false
+    },
+    "Takunda": {
+      "elo": 930,
+      "legendary": false
+    },
+    "Danilo": {
+      "elo": 1115,
+      "legendary": false
+    },
+    "Andreeas": {
+      "elo": 1032,
+      "legendary": false
+    },
+    "davideb": {
+      "elo": 1213,
+      "legendary": false
+    },
+    "Nikita": {
+      "elo": 1293,
+      "legendary": false
+    },
+    "Iacob": {
+      "elo": 1003,
+      "legendary": false
+    },
+    "Damien": {
+      "elo": 893,
+      "legendary": false
+    },
+    "Valentin": {
+      "elo": 856,
+      "legendary": false
+    },
+    "Milan": {
+      "elo": 793,
+      "legendary": false
+    },
+    "Mohamed": {
+      "elo": 934,
+      "legendary": false
+    },
+    "Paolo (pac)": {
+      "elo": 809,
+      "legendary": false
+    },
+    "@Fabien Vjaceslavs": {
+      "elo": 889,
+      "legendary": false
+    },
+    "Lucas": {
+      "elo": 1311,
+      "legendary": false
+    },
+    "@~\u2744\ufe0f": {
+      "elo": 798,
+      "legendary": false
+    },
+    "Shahrom": {
+      "elo": 1098,
+      "legendary": true
+    },
+    "Loay": {
+      "elo": 1263,
+      "legendary": false
+    },
+    "Hay": {
+      "elo": 1092,
+      "legendary": false
+    },
+    "Giorgios": {
+      "elo": 1230,
+      "legendary": true
+    },
+    "Manuel": {
+      "elo": 991,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Momo": {
+      "elo": 843,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alexander": {
+      "elo": 1015,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Mostafa": {
+      "elo": 956,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Johny": {
+      "elo": 958,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ronaldo": {
+      "elo": 961,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Leandro": {
+      "elo": 880,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Chris": {
+      "elo": 1042,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Marco": {
+      "elo": 1028,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Martin": {
+      "elo": 1069,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "David": {
+      "elo": 1019,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Yahya": {
+      "elo": 1018,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Vasilis": {
+      "elo": 908,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Raul": {
+      "elo": 1054,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Inca": {
+      "elo": 1138,
+      "legendary": true,
+      "calibrationDuels": 10
+    },
+    "Carlo": {
+      "elo": 875,
+      "legendary": false,
+      "calibrationDuels": 2
+    },
+    "Leo": {
+      "elo": 960,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Obaida": {
+      "elo": 953,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ahmad": {
+      "elo": 1020,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Mauro": {
+      "elo": 1000,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "3rd GK": {
+      "elo": 1070,
+      "legendary": false,
+      "calibrationDuels": 1
+    },
+    "Steve Alex": {
+      "elo": 745,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Omar Johny": {
+      "elo": 960,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Ahmed": {
+      "elo": 970,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Wesam": {
+      "elo": 980,
+      "legendary": false,
+      "calibrationDuels": 0
+    },
+    "Teodor": {
+      "elo": 1047,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Luka": {
+      "elo": 988,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Omar B": {
+      "elo": 951,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alexandros": {
+      "elo": 1148,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Cedo": {
+      "elo": 920,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ali K": {
+      "elo": 844,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Vadim": {
+      "elo": 1045,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Laurenz": {
+      "elo": 931,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Saad": {
+      "elo": 913,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5": {
+      "elo": 1001,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Davide Polli": {
+      "elo": 1331,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Philipp": {
+      "elo": 1086,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Ado": {
+      "elo": 797,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Alex (Samuel)": {
+      "elo": 830,
+      "legendary": false,
+      "calibrationDuels": 10
+    },
+    "Frederik": {
+      "elo": 1067,
+      "legendary": false,
+      "calibrationDuels": 6
+    },
+    "Ikhsan": {
+      "elo": 966,
+      "legendary": false,
+      "calibrationDuels": 7
+    },
+    "Luc": {
+      "elo": 1070,
+      "legendary": false,
+      "calibrationDuels": 7
+    },
+    "Christoph": {
+      "elo": 961,
+      "legendary": false,
+      "calibrationDuels": 1
+    },
+    "Othon": {
+      "elo": 1000,
+      "legendary": false,
+      "calibrationDuels": 0
+    }
+  },
+  "applicationKey": "tournament:2026-12-06:placement",
+  "workerVersion": "00513447-4068-44ef-9786-61052344409b"
+}
