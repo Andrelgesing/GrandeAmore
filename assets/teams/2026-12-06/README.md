@@ -25,3 +25,7 @@ python3 scripts/render-team-figures.py assets/teams/2026-12-06/lineups.json /wor
 ```
 
 Publishing this fixture does not add results or alter season totals or existing Elo adjustments. The roster addition merges Othon at 1000 Elo without resetting existing scores.
+
+## 6 December awards
+
+All 17 participants, including Jack, receive one appearance and 3 season points, except Shahrom receives 6 points. Only Shahrom gains 20 Elo. A separate dated application marker prevents this award from running twice. Goals and assists are pending for 7 December; no score or champion has been inferred. See `results.json`.

@@ -416,7 +416,8 @@ function calculateTournamentElo({ teams, ratings, divisor = 200 }) {
 }
 
 const november22Key = 'tournament:2026-11-22:placement';
-const latestTournamentPlacement = async storage => await storage.get(november22Key) || await storage.get(november15Key) || await storage.get(november8CorrectedKey) || await storage.get(november8Key) || await storage.get(november1Key) || await storage.get(tournament25Key) || await storage.get(tournament18Key) || await storage.get(tournamentKey);
+const december6Key = 'tournament:2026-12-06:placement';
+const latestTournamentPlacement = async storage => await storage.get(december6Key) || await storage.get(november22Key) || await storage.get(november15Key) || await storage.get(november8CorrectedKey) || await storage.get(november8Key) || await storage.get(november1Key) || await storage.get(tournament25Key) || await storage.get(tournament18Key) || await storage.get(tournamentKey);
 const mvpOpening = Date.parse('2026-11-08T18:30:00+01:00');
 const mvpPoll = '2026-11-08-official';
 const mvpCandidates = ["Vadim", "Hay", "Teodor", "Cedo", "Ahmed", "Nikita", "Baraa", "Saad", "Samu", "Laurenz", "Alexander", "Alexandros", "Giorgios", "Shahrom", "Daniel", "Ali K", "gabi", "Ali", "Takunda", "Dejan", "Levi", "Obaida", "Loay", "Omar", "Jack", "Martin", "Chris", "Johny"];
@@ -735,6 +736,20 @@ export class Rankings {
      await tx.put('revision', beforeRevision + 1);
      changed = true;
     }
+    if (env.APPLY_MATCH_20261206 === 'true' && !await tx.get(december6Key)) {
+     const participants = ['AlexG', 'Ali', 'Hay', 'Loay', 'Othon', 'Giorgios', 'Johny', 'Alexandros', 'Andre', 'Shahrom', 'Lucas', 'Omar', 'fabian', 'Darius', 'Teodor', 'Baraa', 'Jack'];
+     for (const name of participants) if (!ratings[name]) throw new Error('Missing December 6 player: ' + name);
+     const beforeRatings = structuredClone(ratings);
+     const beforeRevision = await tx.get('revision') || 0;
+     ratings.Shahrom.elo += 20;
+     ratings.Shahrom.legendary ||= ratings.Shahrom.elo >= 1350;
+     const adjustments = Object.fromEntries(participants.map(name => [name, name === 'Shahrom' ? 20 : 0]));
+     const seasonPoints = Object.fromEntries(participants.map(name => [name, name === 'Shahrom' ? 6 : 3]));
+     await tx.put(december6Key, { date: '2026-12-06', rule: 'approved-player-award', adjustments, seasonPoints, contributionsPending: true,
+      beforeRatings, afterRatings: structuredClone(ratings), beforeRevision, revision: beforeRevision + 1, at: Date.now() });
+     await tx.put('revision', beforeRevision + 1);
+     changed = true;
+    }
     if (changed) await tx.put('ratings', ratings);
     if (!calibrationEnabled) await tx.put(calibrationMigration, true);
     if (!await tx.get(archiveBaseline)) await tx.put(archiveBaseline, await snapshot(tx));
@@ -785,7 +800,7 @@ export class Rankings {
   }
   if (path === '/tournament-placement' && request.method === 'GET') {
    const date = url.searchParams.get('date');
-   if (date && !['2026-10-11', '2026-10-18', '2026-10-25', '2026-11-01', '2026-11-08', '2026-11-15', '2026-11-22'].includes(date)) return new Response('Invalid tournament date', { status: 400 });
+   if (date && !['2026-10-11', '2026-10-18', '2026-10-25', '2026-11-01', '2026-11-08', '2026-11-15', '2026-11-22', '2026-12-06'].includes(date)) return new Response('Invalid tournament date', { status: 400 });
    if (date === '2026-11-08') return Response.json(await this.ctx.storage.get(november8CorrectedKey) || await this.ctx.storage.get(november8Key) || null);
    return Response.json(date ? await this.ctx.storage.get(`tournament:${date}:placement`) || null : await latestTournamentPlacement(this.ctx.storage) || null);
   }

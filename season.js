@@ -1,5 +1,11 @@
 // Season entries reuse the approved lineups, team points and Stats contributions.
-const seasonFixtures = [{date: november22Match.date, teams: november22Match.teams, standings: november22Standings, goals: [], assists: [], matchesPlayed: 1}, {
+const seasonFixtures = [{
+  date: december6Match.date,
+  teams: [december6Match.teams[0], [...december6Match.teams[1], december6Match.bench]],
+  standings: [{ team: 1, points: 3 }, { team: 2, points: 3 }],
+  playerPoints: { Shahrom: 6 },
+  goals: [], assists: [], contributionsPending: true, matchesPlayed: 1
+}, {date: november22Match.date, teams: november22Match.teams, standings: november22Standings, goals: [], assists: [], matchesPlayed: 1}, {
   date: sundayMatch.date,
   teams: sundayMatch.teams,
   standings: matchStandings,
@@ -55,7 +61,7 @@ function buildSeasonStandings(fixtures, rosterPlayers) {
         if (!player) throw new Error(`Missing season player: ${name}`);
         if (!totals.has(name)) totals.set(name, { player, points: 0, goals: 0, assists: 0, mp: 0 });
         const total = totals.get(name);
-        total.points += standing.points;
+        total.points += fixture.playerPoints?.[name] ?? standing.points;
         total.goals += goals.get(name) || 0;
         total.assists += assists.get(name) || 0;
         total.mp += fixture.matchesPlayed;

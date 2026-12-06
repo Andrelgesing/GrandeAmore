@@ -5,6 +5,7 @@
   "compatibility_date": "2026-10-10",
   "compatibility_flags": [],
   "vars": {
+    "APPLY_MATCH_20261206": "true",
     "ALLOWED_ORIGIN": "https://andrelgesing.github.io",
     "APPLY_BARAA_20261101": "true",
     "APPLY_MATCH_20261101": "true",
