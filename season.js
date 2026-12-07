@@ -4,7 +4,7 @@ const seasonFixtures = [{
   teams: [december6Match.teams[0], [...december6Match.teams[1], december6Match.bench]],
   standings: [{ team: 1, points: 3 }, { team: 2, points: 3 }],
   playerPoints: { Shahrom: 6 },
-  goals: [], assists: [], contributionsPending: true, matchesPlayed: 1
+  goals: december6Goals, assists: december6Assists, matchesPlayed: 2
 }, {date: november22Match.date, teams: november22Match.teams, standings: november22Standings, goals: [], assists: [], matchesPlayed: 1}, {
   date: sundayMatch.date,
   teams: sundayMatch.teams,

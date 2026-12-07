@@ -20,7 +20,7 @@
     "Baraa",
     "Jack"
   ],
-  "matchesPlayed": 1,
+  "matchesPlayed": 2,
   "playerPoints": {
     "AlexG": 3,
     "Ali": 3,
@@ -59,8 +59,19 @@
     "Baraa": 0,
     "Jack": 0
   },
-  "goals": null,
-  "assists": null,
-  "contributionsPending": true,
+  "goals": {
+    "Shahrom": 4,
+    "Loay": 2,
+    "Baraa": 2,
+    "fabian": 2,
+    "Jack": 1,
+    "Ali": 1
+  },
+  "assists": {
+    "Loay": 3,
+    "fabian": 3,
+    "Shahrom": 1
+  },
+  "contributionsPending": false,
   "note": "User-approved individual awards; goals and assists expected on 7 December. No match score or winning team supplied."
 }

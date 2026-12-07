@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const read = file => fs.readFileSync(__dirname + '/' + file, 'utf8');
 const results = JSON.parse(read('assets/teams/2026-12-06/results.json'));
 
-test('December 6 season awards cover 17 participants, give Shahrom six points and leave scorer totals intact', () => {
+test('December 6 season awards cover 17 participants, give Shahrom six points and include confirmed contributions and two appearances', () => {
   const context = vm.createContext({ RATINGS_API: '', localStorage: { getItem: () => null } });
   vm.runInContext(read('players.js').split('const grid =')[0], context);
   const matches = read('matches.js');
@@ -16,11 +16,11 @@ test('December 6 season awards cover 17 participants, give Shahrom six points an
   const get = expression => JSON.parse(vm.runInContext('JSON.stringify(' + expression + ')', context));
   const fixture = get('seasonFixtures.filter(f => f.date === "2026-12-06")');
   assert.equal(fixture.length, 1);
-  assert.equal(fixture[0].contributionsPending, true);
-  assert.deepEqual(fixture[0].goals, []);
-  assert.deepEqual(fixture[0].assists, []);
-  assert.equal(results.goals, null);
-  assert.equal(results.assists, null);
+  assert.equal(fixture[0].matchesPlayed, 2);
+  assert.deepEqual(Object.fromEntries(fixture[0].goals), results.goals);
+  assert.deepEqual(Object.fromEntries(fixture[0].assists), results.assists);
+
+
   const before = new Map(get('buildSeasonStandings(seasonFixtures.filter(f => f.date !== "2026-12-06"), players)').map(p => [p.player.name, p]));
   const after = get('buildSeasonStandings(seasonFixtures, players)');
   let totalPoints = 0, appearances = 0;
@@ -28,15 +28,15 @@ test('December 6 season awards cover 17 participants, give Shahrom six points an
     const old = before.get(row.player.name) || { points: 0, mp: 0, goals: 0, assists: 0 };
     const points = results.playerPoints[row.player.name] || 0;
     assert.equal(row.points-old.points, points, row.player.name);
-    assert.equal(row.mp-old.mp, Number(results.participants.includes(row.player.name)), row.player.name);
-    assert.equal(row.goals, old.goals);
-    assert.equal(row.assists, old.assists);
+    assert.equal(row.mp-old.mp, 2 * Number(results.participants.includes(row.player.name)), row.player.name);
+    assert.equal(row.goals-old.goals, results.goals[row.player.name] || 0);
+    assert.equal(row.assists-old.assists, results.assists[row.player.name] || 0);
     totalPoints += row.points-old.points;
     appearances += row.mp-old.mp;
   }
   assert.equal(results.participants.length, 17);
   assert.equal(totalPoints, 54);
-  assert.equal(appearances, 17);
+  assert.equal(appearances, 34);
   assert.equal(results.playerPoints.Shahrom, 6);
   assert.equal(results.playerPoints.Jack, 3);
 });
