@@ -36,3 +36,7 @@ Set the date in `online/mvp.json`. The account Worker build reads the same dated
 Add the fixture's confirmed goals and assists once in `goals.js`. Reference those same arrays, the approved teams and the standings in `season.js`. Use the number of matches actually played. Keep incomplete scorer reports partial until the missing goals or assists are confirmed.
 
 Use the [existing Elo procedure](backend/tournament-elo.md) for the applicable match format. Preserve the pre-match snapshot and the dated before-and-after audit. The round-robin routine was approved for four teams playing three matches each. Use the existing single-match calculation for a comparable two-team fixture. Where the format or scoring rule differs, resolve the calculation before applying the update. Reuse the dated one-time write and standard Elo gain/loss display.
+
+## Final match figures
+
+Use the October archive format for completed fixtures, with a single combined figure showing teams in points order, team numbers, points, portraits, names and assigned roles. Show the date once and omit repeated Previous tournament or Previous match headings. Render saved assets/teams/<date>/archive-display.json with scripts/render-final-teams.py to final-teams.png. Display-only shared players are permitted in this figure data. Season calculations use the original fixture participants once. The approved 6 December display includes Shahrom in both teams and Jack in Team 2.

@@ -336,6 +336,7 @@ function matchPlayer({ player, role }, match, captains) {
 
 const matchFingerprints = new Map();
 function renderMatch(match, standings, gridId) {
+  if (!document.querySelector("#" + gridId)) return;
   const byName = new Map(players.map(player => [player.name, player]));
   const teams = match.teams.map(names => names.map((name, index) => {
     const player = byName.get(name);
