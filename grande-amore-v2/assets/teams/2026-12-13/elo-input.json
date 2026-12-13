@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-13",
+  "revision": 3360,
+  "snapshotCapturedAt": "2026-12-13T11:36:05.423096+00:00",
+  "divisor": 200,
+  "teams": [
+    {
+      "team": 1,
+      "players": [
+        "Andre",
+        "Alessandro",
+        "Chris",
+        "Omar",
+        "Enil",
+        "Johny",
+        "Ronan"
+      ],
+      "points": 0
+    },
+    {
+      "team": 2,
+      "players": [
+        "AlexG",
+        "Giorgios",
+        "Darius",
+        "Iacob",
+        "Teodor",
+        "Gleb",
+        "Vadim"
+      ],
+      "points": 7,
+      "champions": true
+    },
+    {
+      "team": 3,
+      "players": [
+        "Elsio",
+        "Nikita",
+        "Constantin",
+        "Alexander",
+        "Luc",
+        "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5",
+        "Davide Polli"
+      ],
+      "points": 4
+    },
+    {
+      "team": 4,
+      "players": [
+        "Damien",
+        "Baraa",
+        "Paolo (pac)",
+        "Loay",
+        "Hay",
+        "gabi",
+        "Ali"
+      ],
+      "points": 5
+    }
+  ],
+  "ratings": {
+    "Andre": 1366,
+    "Alessandro": 1000,
+    "Chris": 1042,
+    "Omar": 827,
+    "Enil": 1418,
+    "Johny": 929,
+    "Ronan": 1000,
+    "AlexG": 1335,
+    "Giorgios": 1262,
+    "Darius": 1075,
+    "Iacob": 1014,
+    "Teodor": 1137,
+    "Gleb": 869,
+    "Vadim": 889,
+    "Elsio": 1000,
+    "Nikita": 1235,
+    "Constantin": 1000,
+    "Alexander": 1103,
+    "Luc": 1002,
+    "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5": 909,
+    "Davide Polli": 1332,
+    "Damien": 938,
+    "Baraa": 1138,
+    "Paolo (pac)": 775,
+    "Loay": 1322,
+    "Hay": 1128,
+    "gabi": 1178,
+    "Ali": 1102
+  },
+  "approvedTeamDeltas": {
+    "1": -30,
+    "2": 30,
+    "3": -10,
+    "4": 10
+  },
+  "matchesPlayed": 3,
+  "reason": "Owner approved awards overriding standard +20/+10/0/-40. Frozen pre-kickoff snapshot remains unchanged."
+}

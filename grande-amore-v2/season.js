@@ -1,5 +1,5 @@
 // Season entries reuse the approved lineups, team points and Stats contributions.
-const seasonFixtures = [{
+const seasonFixtures = [{date: december13Match.date, teams: december13Match.teams, standings: december13Match.standings, goals: [], assists: [], matchesPlayed: 3}, {
   date: december6Match.date,
   teams: [december6Match.teams[0], [...december6Match.teams[1], december6Match.bench]],
   standings: [{ team: 1, points: 3 }, { team: 2, points: 3 }],
@@ -57,7 +57,12 @@ function buildSeasonStandings(fixtures, rosterPlayers) {
     const assists = new Map(fixture.assists);
     for (const standing of fixture.standings) {
       for (const name of fixture.teams[standing.team - 1]) {
-        const player = byName.get(name);
+        const frozen = december13Match.profiles[name];
+        const player = byName.get(name) || (frozen && {
+          name, displayName: frozen.name, position: frozen.position, primaryPosition: frozen.position.split('/')[0],
+          secondaryPosition: '', photo: frozen.photo, elo: frozen.elo, rating: starsFromElo(frozen.elo),
+          stats: [], status: frozen.legendary ? 'Legendary' : null, rosterOrder: rosterPlayers.length + Object.keys(december13Match.profiles).indexOf(name)
+        });
         if (!player) throw new Error(`Missing season player: ${name}`);
         if (!totals.has(name)) totals.set(name, { player, points: 0, goals: 0, assists: 0, mp: 0 });
         const total = totals.get(name);
@@ -91,7 +96,7 @@ function renderSeason() {
       const image = document.createElement('img'); image.src = entry.player.photo; image.alt = ''; image.loading = 'lazy'; if (entry.player.name === 'fabian') portrait.setAttribute('data-current-mvp', '');
     portrait.append(image);
     } else portrait.textContent = Array.from(entry.player.name.replace(/^@/, ''))[0].toUpperCase();
-    const label = document.createElement('span'); label.textContent = entry.player.name;
+    const label = document.createElement('span'); label.textContent = globalThis.localCardProfile?.(entry.player)?.name || entry.player.displayName || entry.player.name;
     identity.append(portrait, label); nameCell.append(identity);
     row.append(rankCell, nameCell);
     for (const value of [entry.points, entry.goals, entry.assists, entry.mp]) {
@@ -101,3 +106,7 @@ function renderSeason() {
   });
 }
 renderSeason();
+
+document.addEventListener("ratings-updated", renderSeason);
+addEventListener("club-profiles-updated", renderSeason);
+renderMvp();

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Rankings} from '../ratings-count/worker.mjs';
 import {readFileSync} from 'node:fs';
-const env=JSON.parse(readFileSync('ratings-count/wrangler.jsonc','utf8')).vars;
+const env={...JSON.parse(readFileSync('ratings-count/wrangler.jsonc','utf8')).vars,APPLY_TOURNAMENT_20261213:'false'};
 function fixture(){const data=new Map();const storage={get:async k=>structuredClone(data.get(k)),put:async(k,v)=>data.set(k,structuredClone(v)),list:async({prefix='' }={})=>new Map([...data].filter(([k])=>k.startsWith(prefix))),transaction:async fn=>fn(storage)};let ready;const ctx={storage,blockConcurrencyWhile:fn=>{ready=fn()}};return {data,async start(vars){const instance=new Rankings(ctx,vars);await ready;return instance}}}
 test('Johny correction changes only his Elo, records backup/audit and applies once',async()=>{
  const f=fixture();await f.start({...env,APPLY_JOHNY_775_20261213:'false'});

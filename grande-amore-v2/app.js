@@ -283,7 +283,7 @@
 
 // Approved display assignments are shared with Fantasy; no results are inferred.
 Promise.all([import('./upcoming.js'),import('./team-assignments.js')]).then(([{UPCOMING},{teamsForFixture,TEAM_ASSIGNMENTS}])=>{
- const host=document.querySelector('#matches-view');if(!host)return;
+ const host=document.querySelector('#matches-view');if(!host||host.querySelector('[data-completed-fixture="'+UPCOMING.date+'"]'))return;
  const section=document.createElement('section');section.className='upcoming-match';section.id='upcoming-match';
  const title=document.createElement('h2');title.textContent='Next match · Sunday 13 December';
  const teams=teamsForFixture(UPCOMING);

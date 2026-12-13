@@ -114,7 +114,7 @@ Initial outfield price: `16M × 2^((Elo−1000)/400)`, rounded to €0.01M; GK i
 
 No manual Lock Lineup action. Server alarm captures saved teams at kickoff, including incomplete teams, owned-player lists and prices. A post-kickoff mutation captures first if the alarm was late. Subsequent transfers do not rewrite that snapshot. Current fixture: **2026-12-13 15:00 Europe/Vienna**, ISO `2026-12-13T15:00:00+01:00`.
 
-Sunday attendance is 28: Alessandro replaces Raul; Paolo (@pac) replaces Abdi. Withdrawn players remain in the roster and existing coaches' squads; do not silently sell them. Alessandro starts CB, 3 stars/Elo 1000, and remains unclaimed for him to claim after Google sign-in. Elsio is GK-only in Fantasy but GK/CB/CM for club/matches. Almog reuses the existing account-created card; Vadym maps to Vadim. Final team assignments are still pending.
+Sunday attendance is 28: Alessandro replaces Raul; Paolo (@pac) replaces Abdi. Withdrawn players remain in the roster and existing coaches' squads; do not silently sell them. Alessandro starts CB, 3 stars/Elo 1000, and remains unclaimed for him to claim after Google sign-in. Elsio is GK-only in Fantasy but GK/CB/CM for club/matches. Almog reuses the existing account-created card; Vadym maps to Vadim. The December 13 results are published: Team 2 (AlexG) champions with 7 points, Team 4 (Loay) 5, Team 3 (Davide) 4, Team 1 (Enil) 0; each attendee adds 3 season MP.
 
 ## Install, develop and test
 
@@ -197,13 +197,17 @@ The mobile Home banner and More → Install app adapt to iPhone/iPad, Android, S
 
 Owner approved setting Johny to 775 (not a match-result adjustment). Ratings Worker constructor applies `APPLY_JOHNY_775_20261213` once, with key `elo-correction:2026-12-13:johny-775:v1`. The atomic audit stores the original Johny record for rollback, the new record, revision and timestamp. Preserve that marker and flag on future deploys; later Duel changes must survive. No dated lineups, historical Elo, Fantasy prices or kickoff snapshots are rewritten. `checks/johny-rating-correction.test.mjs` verifies isolation and one-time behavior. Deployment status is recorded in `deployment.json`.
 
+## December 13 results and Elo
+
+Dated `assets/teams/2026-12-13/results.json` and `elo-input.json` preserve approved results and frozen pre-kickoff revision 3360. Final Elo per player: Team 2 +30, Team 4 +10, Team 3 −10, Team 1 −30, explicitly overriding the standard formula. `APPLY_TOURNAMENT_20261213` applies once under `tournament:2026-12-13:placement`, after the separate Johny-to-775 correction. Audit includes before/after live ratings, revisions, initializations, frozen input, calculation, final awards and season points. Keep both dated markers and all prior migration flags. Ranking annotations use only the latest tournament awards, not Johny’s manual reset. Stats ranking requires >4 season MP and cycles 10/20/40; other player lists remain complete. All 28 attendees gain 3 MP and their team’s 7/5/4/0 season points. Goals, assists and MVP remain pending. Existing figures and kickoff snapshots remain frozen. This does not settle Fantasy or change any saved Fantasy prices, squads or points.
+
 ## Known issues and unfinished work
 
 - The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.
 
 - Fantasy is early access. Confirmed future match results do not yet have a complete official ingestion/settlement admin workflow. Historical `settle` is deliberately disabled in the live competition. `engine.mjs` supports scoring partial teams and market updates, and kickoff snapshots are stored, but do not promise official points are automatically published after a match. Build/verify that workflow before the first official settlement; do not enable historical replay as a shortcut.
 - Existing historical test points are retained but filtered from official season totals. Do not erase them or reinterpret them as official points.
-- Match date strings in some Fantasy headings and filters are hardcoded for December 13. Update these together with `upcoming.js` for the next fixture. No final teams are assigned yet.
+- Match date strings in some Fantasy headings and filters are hardcoded for December 13. Update these together with `upcoming.js` for the next fixture. December 13 team assignments and results are published.
 - Account and ratings source modules include embedded legacy assets. Their older editable build pipeline is not automatically reconciled with all current deployed changes; avoid blind rebuilds.
 - Browser-local feedback/export, arcade preview data and old-origin storage are not cloud-synced. Authentication/shared saves require internet. Static offline caching is not offline mutation support.
 - `config.js` and auth origin allowlists are hostname-specific. A custom domain needs a deliberate auth/origin/PWA migration.

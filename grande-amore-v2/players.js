@@ -272,15 +272,16 @@ dialog.addEventListener('click', event => {
 let rankedPlayers;
 const mvpList = document.querySelector('#mvp-list');
 const showingPlacementPreview = typeof placementPreview !== 'undefined' && Boolean(placementPreview);
-let tournamentEloAdjustments = showingPlacementPreview ? placementPreview.adjustments : displayPlayerRecords({"AlexG": 0, "Ali": 0, "Hay": 0, "Loay": 0, "Othon": 0, "Giorgios": 0, "Johny": 0, "Alexandros": 0, "Andre": 0, "Shahrom": 20, "Lucas": 0, "Omar": 0, "fabian": 0, "Darius": 0, "Teodor": 0, "Baraa": 0, "Jack": 0});
+let tournamentEloAdjustments = showingPlacementPreview ? placementPreview.adjustments : displayPlayerRecords({"Andre": -30, "Alessandro": -30, "Chris": -30, "Omar": -30, "Enil": -30, "Johny": -30, "Ronan": -30, "AlexG": 30, "Giorgios": 30, "Darius": 30, "Iacob": 30, "Teodor": 30, "Gleb": 30, "Vadim": 30, "Elsio": -10, "Nikita": -10, "Constantin": -10, "Alexander": -10, "Luc": -10, "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5": -10, "Davide Polli": -10, "Damien": 10, "Baraa": 10, "Paolo (pac)": 10, "Loay": 10, "Hay": 10, "gabi": 10, "Ali": 10});
 let mvpLimit = 10;
 const mvpToggle = document.querySelector('#mvp-toggle');
 function renderMvp() {
-  rankedPlayers = [...players].sort((a, b) => b.elo - a.elo || a.rosterOrder - b.rosterOrder);
+  const appearances = typeof seasonFixtures === 'undefined' ? new Map() : new Map(buildSeasonStandings(seasonFixtures, players).map(entry => [entry.player.name, entry.mp]));
+  rankedPlayers = players.filter(player => (appearances.get(player.name) || 0) > 4).sort((a, b) => b.elo - a.elo || a.rosterOrder - b.rosterOrder);
   mvpList.replaceChildren();
   document.querySelector('#mvp-title').textContent = `Grande Amore top ${mvpLimit}`;
-  mvpToggle.textContent = mvpLimit === 10 ? 'Show top 20' : 'Show top 10';
-  mvpToggle.setAttribute('aria-expanded', String(mvpLimit === 20));
+  mvpToggle.textContent = mvpLimit === 10 ? 'Show top 20' : mvpLimit === 20 ? 'Show top 40' : 'Show top 10';
+  mvpToggle.setAttribute('aria-expanded', String(mvpLimit > 10));
   rankedPlayers.slice(0, mvpLimit).forEach(player => {
   const row = document.createElement('tr');
   const rank = document.createElement('td');
@@ -332,7 +333,7 @@ function renderMvp() {
   document.dispatchEvent(new Event('ratings-updated'));
 }
 mvpToggle.addEventListener('click', () => {
-  mvpLimit = mvpLimit === 10 ? 20 : 10;
+  mvpLimit = mvpLimit === 10 ? 20 : mvpLimit === 20 ? 40 : 10;
   renderMvp();
 });
 renderMvp();

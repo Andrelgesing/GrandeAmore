@@ -1,3 +1,4 @@
+import december13Input from "../assets/teams/2026-12-13/elo-input.json" with { type: "json" };
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
@@ -422,7 +423,7 @@ __name(calculateTournamentElo, "calculateTournamentElo");
 __name2(calculateTournamentElo, "calculateTournamentElo");
 var november22Key = "tournament:2026-11-22:placement";
 var december6Key = "tournament:2026-12-06:placement";
-var latestTournamentPlacement = /* @__PURE__ */ __name2(async (storage) => await storage.get(december6Key) || await storage.get(november22Key) || await storage.get(november15Key) || await storage.get(november8CorrectedKey) || await storage.get(november8Key) || await storage.get(november1Key) || await storage.get(tournament25Key) || await storage.get(tournament18Key) || await storage.get(tournamentKey), "latestTournamentPlacement");
+var latestTournamentPlacement = /* @__PURE__ */ __name2(async (storage) => await storage.get("tournament:2026-12-13:placement") || await storage.get(december6Key) || await storage.get(november22Key) || await storage.get(november15Key) || await storage.get(november8CorrectedKey) || await storage.get(november8Key) || await storage.get(november1Key) || await storage.get(tournament25Key) || await storage.get(tournament18Key) || await storage.get(tournamentKey), "latestTournamentPlacement");
 var mvpOpening = Date.parse("2026-11-08T18:30:00+01:00");
 var mvpPoll = "2026-11-08-official";
 var mvpCandidates = ["Vadim", "Hay", "Teodor", "Cedo", "Ahmed", "Nikita", "Baraa", "Saad", "Samu", "Laurenz", "Alexander", "Alexandros", "Giorgios", "Shahrom", "Daniel", "Ali K", "gabi", "Ali", "Takunda", "Dejan", "Levi", "Obaida", "Loay", "Omar", "Jack", "Martin", "Chris", "Johny"];
@@ -798,6 +799,38 @@ var Rankings = class {
           changed = true;
           console.log(JSON.stringify({ event: "johny-elo-correction", before: before.elo, after: 775, revision: beforeRevision + 1 }));
         }
+        const december13Key = "tournament:2026-12-13:placement";
+        if (env.APPLY_TOURNAMENT_20261213 === "true" && !await tx.get(december13Key)) {
+          if (!await tx.get(johnyCorrectionKey)) throw new Error("Johny correction must precede December 13 awards");
+          const beforeRatings = structuredClone(ratings);
+          const beforeRevision = await tx.get("revision") || 0;
+          const calculation = calculateTournamentElo(december13Input);
+          const adjustments = {}, initializations = {}, seasonPoints = {};
+          for (const team of calculation.teams) {
+            team.calculatedDelta = team.delta;
+            team.delta = december13Input.approvedTeamDeltas[team.team];
+            if (!Number.isFinite(team.delta)) throw new Error("Missing approved December 13 award");
+            for (const name of team.players) {
+              if (!ratings[name]) {
+                initializations[name] = { elo: december13Input.ratings[name], legendary: false, calibrationDuels: 0 };
+                ratings[name] = structuredClone(initializations[name]);
+              }
+              ratings[name].elo += team.delta;
+              ratings[name].legendary ||= ratings[name].elo >= 1350;
+              adjustments[name] = team.delta;
+              seasonPoints[name] = team.points;
+            }
+          }
+          await tx.put(december13Key, {
+            date: "2026-12-13", rule: "owner-approved-tournament-override", input: december13Input,
+            calculation, adjustments, initializations, seasonPoints, matchesPlayed: 3,
+            contributionsPending: true, mvpPending: true,
+            beforeRatings, afterRatings: structuredClone(ratings), beforeRevision, revision: beforeRevision + 1, at: Date.now()
+          });
+          await tx.put("revision", beforeRevision + 1);
+          changed = true;
+          console.log(JSON.stringify({ event: "december13-tournament-elo", players: Object.keys(adjustments).length, johny: ratings.Johny.elo, revision: beforeRevision + 1 }));
+        }
         if (changed) await tx.put("ratings", ratings);
         if (!calibrationEnabled) await tx.put(calibrationMigration, true);
         if (!await tx.get(archiveBaseline)) await tx.put(archiveBaseline, await snapshot(tx));
@@ -855,7 +888,7 @@ var Rankings = class {
     }
     if (path === "/tournament-placement" && request.method === "GET") {
       const date = url.searchParams.get("date");
-      if (date && !["2026-10-11", "2026-10-18", "2026-10-25", "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-12-06"].includes(date)) return new Response("Invalid tournament date", { status: 400 });
+      if (date && !["2026-10-11", "2026-10-18", "2026-10-25", "2026-11-01", "2026-11-08", "2026-11-15", "2026-11-22", "2026-12-06", "2026-12-13"].includes(date)) return new Response("Invalid tournament date", { status: 400 });
       if (date === "2026-11-08") return Response.json(await this.ctx.storage.get(november8CorrectedKey) || await this.ctx.storage.get(november8Key) || null);
       return Response.json(date ? await this.ctx.storage.get(`tournament:${date}:placement`) || null : await latestTournamentPlacement(this.ctx.storage) || null);
     }
