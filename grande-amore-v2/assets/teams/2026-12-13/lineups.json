@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-13",
+  "type": "Tournament",
+  "status": "draft",
+  "revision": 3360,
+  "snapshotCapturedAt": "2026-12-13T11:36:05.423096+00:00",
+  "subtitle": "15:00 \u00b7 Draft \u00b7 2\u20133\u20131 + GK \u00b7 Team 4 needs a rotating keeper",
+  "pairs": [
+    [
+      "Teodor",
+      "Gleb"
+    ],
+    [
+      "Constantin",
+      "Elsio"
+    ],
+    [
+      "Ronan",
+      "Omar"
+    ]
+  ],
+  "separate": [
+    "Andre",
+    "AlexG",
+    "Elsio"
+  ],
+  "formation": {
+    "GK": 1,
+    "CB": 2,
+    "CM": 3,
+    "ST": 1
+  },
+  "optimization": {
+    "positionCost": 74,
+    "positionFitStatus": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "balanceStatus": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "totalEloRange": 1.0,
+    "averageEloRange": 0.14285714285714285,
+    "balanceGap": 0.0
+  },
+  "teams": [
+    {
+      "team": 1,
+      "name": "Team 1",
+      "captain": "Enil",
+      "averageElo": 1083.142857142857,
+      "members": [
+        {
+          "id": "Andre",
+          "name": "Andre",
+          "position": "GK",
+          "elo": 1366,
+          "legendary": true,
+          "role": "GK",
+          "photo": "players/andre.jpg"
+        },
+        {
+          "id": "Alessandro",
+          "name": "Alessandro",
+          "position": "CB",
+          "elo": 1000,
+          "legendary": false,
+          "role": "CB"
+        },
+        {
+          "id": "Chris",
+          "name": "Chris",
+          "position": "CB",
+          "elo": 1042,
+          "legendary": false,
+          "role": "CB"
+        },
+        {
+          "id": "Omar",
+          "name": "Omar",
+          "position": "CM",
+          "elo": 827,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/omar.jpg"
+        },
+        {
+          "id": "Enil",
+          "name": "Enil",
+          "position": "CM",
+          "elo": 1418,
+          "legendary": true,
+          "role": "CM",
+          "photo": "players/enil.jpg"
+        },
+        {
+          "id": "Johny",
+          "name": "Johny",
+          "position": "CB",
+          "elo": 929,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/johny.jpg"
+        },
+        {
+          "id": "Ronan",
+          "name": "Ronan",
+          "position": "ST",
+          "elo": 1000,
+          "legendary": false,
+          "role": "ST"
+        }
+      ]
+    },
+    {
+      "team": 2,
+      "name": "Team 2",
+      "captain": "Giorgios",
+      "averageElo": 1083.0,
+      "members": [
+        {
+          "id": "AlexG",
+          "name": "AlexG",
+          "position": "GK",
+          "elo": 1335,
+          "legendary": false,
+          "role": "GK",
+          "photo": "players/alexg.jpg"
+        },
+        {
+          "id": "Giorgios",
+          "name": "Giorgios",
+          "position": "CB",
+          "elo": 1262,
+          "legendary": true,
+          "role": "CB",
+          "photo": "players/giorgios.jpg"
+        },
+        {
+          "id": "Darius",
+          "name": "Darius",
+          "position": "CB",
+          "elo": 1075,
+          "legendary": false,
+          "role": "CB",
+          "photo": "assets/teams/2026-12-13/darius-profile.jpg"
+        },
+        {
+          "id": "Iacob",
+          "name": "Iacob",
+          "position": "CM",
+          "elo": 1014,
+          "legendary": false,
+          "role": "CM",
+          "photo": "assets/teams/2026-12-13/iacob-profile.jpg"
+        },
+        {
+          "id": "Teodor",
+          "name": "Teodor",
+          "position": "CB/CM",
+          "elo": 1137,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/Teodor.jpg"
+        },
+        {
+          "id": "Gleb",
+          "name": "Gleb",
+          "position": "CM/ST",
+          "elo": 869,
+          "legendary": false,
+          "role": "CM",
+          "photo": "assets/teams/2026-12-13/gleb-profile.jpg"
+        },
+        {
+          "id": "Vadim",
+          "name": "Vadim",
+          "position": "ST",
+          "elo": 889,
+          "legendary": false,
+          "role": "ST",
+          "photo": "assets/teams/2026-12-13/vadim-profile.jpg"
+        }
+      ]
+    },
+    {
+      "team": 3,
+      "name": "Team 3",
+      "captain": "Davide Polli",
+      "averageElo": 1083.0,
+      "members": [
+        {
+          "id": "Elsio",
+          "name": "Elsio",
+          "position": "GK/CB/CM",
+          "elo": 1000,
+          "legendary": false,
+          "role": "GK"
+        },
+        {
+          "id": "Nikita",
+          "name": "Nikita",
+          "position": "CB",
+          "elo": 1235,
+          "legendary": false,
+          "role": "CB",
+          "photo": "players/nikita.jpg"
+        },
+        {
+          "id": "Constantin",
+          "name": "Constantin",
+          "position": "CB",
+          "elo": 1000,
+          "legendary": false,
+          "role": "CB"
+        },
+        {
+          "id": "Alexandre",
+          "name": "Alexandre",
+          "position": "CB/CM",
+          "elo": 1103,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/alexander.jpg"
+        },
+        {
+          "id": "Luc",
+          "name": "Luc",
+          "position": "ST",
+          "elo": 1002,
+          "legendary": false,
+          "role": "CM"
+        },
+        {
+          "id": "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5",
+          "name": "Almog Dash",
+          "position": "CB/CM/ST",
+          "elo": 909,
+          "legendary": false,
+          "role": "CM",
+          "photo": "assets/teams/2026-12-13/almog-dash-profile.jpg"
+        },
+        {
+          "id": "Davide Polli",
+          "name": "Davide Polli",
+          "position": "ST",
+          "elo": 1332,
+          "legendary": true,
+          "role": "ST",
+          "photo": "players/davide_polli.jpg"
+        }
+      ]
+    },
+    {
+      "team": 4,
+      "name": "Team 4",
+      "captain": "Loay",
+      "averageElo": 1083.0,
+      "members": [
+        {
+          "id": "Damien",
+          "name": "Damien",
+          "position": "CB",
+          "elo": 938,
+          "legendary": false,
+          "role": "GK",
+          "photo": "players/damien.jpg"
+        },
+        {
+          "id": "Baraa",
+          "name": "Baraa",
+          "position": "CB",
+          "elo": 1138,
+          "legendary": false,
+          "role": "CB",
+          "photo": "players/baraa.jpg"
+        },
+        {
+          "id": "Paolo",
+          "name": "Paolo",
+          "position": "CB",
+          "elo": 775,
+          "legendary": false,
+          "role": "CB",
+          "photo": "players/paolo.jpg"
+        },
+        {
+          "id": "Loay",
+          "name": "Loay",
+          "position": "CM/ST",
+          "elo": 1322,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/loay.jpg"
+        },
+        {
+          "id": "Hay",
+          "name": "Hay",
+          "position": "ST/CM",
+          "elo": 1128,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/hay.jpg"
+        },
+        {
+          "id": "gabi",
+          "name": "gabi",
+          "position": "CM",
+          "elo": 1178,
+          "legendary": false,
+          "role": "CM",
+          "photo": "players/gabi.jpg"
+        },
+        {
+          "id": "Ali",
+          "name": "Ali",
+          "position": "ST/CB",
+          "elo": 1102,
+          "legendary": false,
+          "role": "ST",
+          "photo": "players/ali.jpg"
+        }
+      ]
+    }
+  ],
+  "standInGoalkeeper": {
+    "team": 4,
+    "player": "Damien",
+    "note": "Provisional keeper; no fourth registered GK in the attendance list. Confirm a volunteer or rotate this duty."
+  },
+  "coveringRoles": [
+    {
+      "team": 1,
+      "player": "Johny",
+      "role": "CM",
+      "position": "CB"
+    },
+    {
+      "team": 3,
+      "player": "Luc",
+      "role": "CM",
+      "position": "ST"
+    },
+    {
+      "team": 4,
+      "player": "Damien",
+      "role": "GK",
+      "position": "CB"
+    }
+  ]
+}
