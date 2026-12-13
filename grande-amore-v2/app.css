@@ -102,6 +102,11 @@ html, body {overscroll-behavior-y:contain}
 .upcoming-match { max-width: 760px; margin: 0 auto 28px; padding: 20px; border: 1px solid #b5c5b9; border-radius: 20px; background: #f3f5eb; }
 .upcoming-match h2 { font-size: 1.4rem; margin: 0 0 8px; }
 .upcoming-match p { margin-bottom: 18px; }
+.upcoming-team-figures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.upcoming-team-figures figure { margin: 0; min-width: 0; }
+.upcoming-team-figures figcaption { margin-bottom: 8px; font-size: .85rem; font-weight: 700; }
+.upcoming-team-figures img { display: block; width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 600px) { .upcoming-team-figures { grid-template-columns: 1fr; } }
 .upcoming-player-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .upcoming-player-list > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .upcoming-player-list img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }

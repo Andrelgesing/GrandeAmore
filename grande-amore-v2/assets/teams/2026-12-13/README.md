@@ -1,6 +1,6 @@
-# 13 December 2026 — first team draft
+# 13 December 2026 — approved teams
 
-15:00 Europe/Vienna. Four teams of seven, each with a GK and a 2–3–1 outfield formation. This is a draft for review; it has not been installed as the app's team allocation or deployed to either Worker.
+15:00 Europe/Vienna. Four teams of seven, each with a GK and a 2–3–1 outfield formation. The approved figures appear in the club Matches page; Fantasy Matchday groups the same existing player identities by real team. These are display assignments, separate from coaches' saved Fantasy lineups.
 
 | Role | Team 1 | Team 2 | Team 3 | Team 4 |
 | --- | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ python3 scripts/render-team-figures.py assets/teams/2026-12-13/lineups.json asse
 node --test checks/dec13-team-draft.test.mjs
 ```
 
-No live attendance, Fantasy prices, squads, player ratings, points or kickoff captures were changed. The `upcoming.js` production assignments remain untouched until publication is explicitly requested.
+No live attendance, Fantasy prices, squads, player ratings, points or kickoff captures were changed. The `upcoming.js` attendance and kickoff fields are unchanged. Display assignments live in `team-assignments.js`; the Fantasy backend does not import it. Publication needs only the main app Worker, not the storage owner.

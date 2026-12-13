@@ -203,12 +203,23 @@
   }
 })();
 
-// The upcoming attendance list is shared with Fantasy; no teams or results are inferred.
-import('./upcoming.js').then(({UPCOMING})=>{
+// Approved display assignments are shared with Fantasy; no results are inferred.
+Promise.all([import('./upcoming.js'),import('./team-assignments.js')]).then(([{UPCOMING},{teamsForFixture,TEAM_ASSIGNMENTS}])=>{
  const host=document.querySelector('#matches-view');if(!host)return;
  const section=document.createElement('section');section.className='upcoming-match';section.id='upcoming-match';
  const title=document.createElement('h2');title.textContent='Next match · Sunday 13 December';
- const note=document.createElement('p');note.textContent='Preliminary players · '+UPCOMING.players.length+' listed · Kickoff '+UPCOMING.time+' Vienna · Teams to be announced';
+ const teams=teamsForFixture(UPCOMING);
+ const note=document.createElement('p');note.textContent=teams.length?UPCOMING.players.length+' players · Kickoff '+UPCOMING.time+' Vienna · '+TEAM_ASSIGNMENTS.formation:'Preliminary players · '+UPCOMING.players.length+' listed · Kickoff '+UPCOMING.time+' Vienna · Teams to be announced';
+ if(teams.length){
+  const gallery=document.createElement('div');gallery.className='upcoming-team-figures';
+  for(const team of teams){
+   const figure=document.createElement('figure'),caption=document.createElement('figcaption'),link=document.createElement('a'),image=document.createElement('img');
+   caption.textContent=team.name+' · Captain '+team.captain;link.href=team.figure;image.src=team.figure;image.alt=team.alt;image.width=680;image.height=995;image.loading='lazy';link.append(image);figure.append(caption,link);gallery.append(figure);
+  }
+  const keeper=document.createElement('p');keeper.textContent='Team 4: Damien is the provisional rotating goalkeeper. Covering roles are marked with an asterisk.';
+  const combined=document.createElement('a');combined.href='assets/teams/2026-12-13/all-teams.png';combined.textContent='Open all four team figures';
+  section.append(title,note,gallery,keeper,combined);host.prepend(section);return;
+ }
  const list=document.createElement('div');list.className='upcoming-player-list';
  function renderUpcomingPlayers(){list.replaceChildren();for(const id of UPCOMING.players){const base=players.find(p=>p.name===id),player=base?(window.localCardProfile?.(base)||base):window.grandeAmoreProfiles?.get(id);const item=document.createElement('div');item.dataset.player=id;const image=document.createElement('img');image.src=player?.photo||'player-placeholder.svg';image.alt='';const name=document.createElement('span');name.textContent=player?.name||UPCOMING.playerNames?.[id]||id;item.append(image,name);list.append(item);}}
  renderUpcomingPlayers();addEventListener('club-profiles-updated',renderUpcomingPlayers);

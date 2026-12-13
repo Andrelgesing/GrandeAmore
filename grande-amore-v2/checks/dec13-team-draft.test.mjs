@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { UPCOMING } from '../upcoming.js';
+import { TEAM_ASSIGNMENTS, teamsForFixture } from '../team-assignments.js';
 
 const draft = JSON.parse(readFileSync(new URL('../assets/teams/2026-12-13/lineups.json', import.meta.url)));
 
 test('December 13 draft includes all attendees once and respects the requested groups and formation', () => {
-  assert.equal(draft.status, 'draft');
+  assert.equal(draft.status, 'published');
   assert.equal(draft.date, UPCOMING.date);
   assert.equal(draft.teams.length, 4);
   const everyone = draft.teams.flatMap(team => team.members);
@@ -42,4 +43,18 @@ test('Draft uses frozen ratings, explicit covering roles and appropriate propose
   assert.equal(covering.filter(player => player.role === 'GK').length, 1);
   assert.equal(draft.standInGoalkeeper.player, 'Damien');
   assert.equal(draft.teams[3].members.find(player => player.role === 'GK').name, 'Damien');
+});
+
+test('Club figures and Fantasy groups use the same approved identities without changing attendance or the deadline', () => {
+  assert.equal(UPCOMING.kickoffAt, '2026-12-13T15:00:00+01:00');
+  const teams = teamsForFixture(UPCOMING);
+  assert.equal(teams.length, 4);
+  assert.equal(TEAM_ASSIGNMENTS.formation, '2–3–1 + GK');
+  assert.deepEqual(teams.flatMap(team => team.players).sort(), [...UPCOMING.players].sort());
+  for (const [index, team] of teams.entries()) {
+    assert.deepEqual(team.players, draft.teams[index].members.map(player => player.id));
+    assert.equal(team.captain, draft.teams[index].captain);
+    assert(existsSync(new URL('../'+team.figure, import.meta.url)));
+  }
+  assert.deepEqual(teamsForFixture({ ...UPCOMING, date: '2026-12-20' }), []);
 });

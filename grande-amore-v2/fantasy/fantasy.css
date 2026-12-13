@@ -27,6 +27,9 @@ body.fantasy-mode {padding-bottom:105px}
 .f-upcoming-list .f-avatar { width: 40px; height: 40px; flex-shrink: 0; }
 .f-upcoming-list small, .f-sunday-picker span small { display: block; font-size: .72rem; color: #a7b3c5; }
 .f-upcoming-list span { overflow-wrap: anywhere; }
+.f-upcoming-team { margin-top: 24px; }
+.f-upcoming-team h3 { margin-bottom: 12px; }
+.f-upcoming-team h3 small { display: block; margin-top: 4px; color: #a7b3c5; font-size: .8rem; font-weight: 400; }
 .f-sunday-picker > button { grid-template-columns: 42px minmax(0,1fr) minmax(70px,110px); }
 .f-sunday-picker > button:disabled { opacity: .5; cursor: not-allowed; }
 .f-sunday-picker > button > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
