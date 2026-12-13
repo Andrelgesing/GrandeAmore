@@ -1,7 +1,7 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "1a1f100d-edf7-40a3-a36c-1f92c32bf57b",
+  "versionId": "b80ce6d8-598a-4843-86e5-d7193e419ef6",
   "publishedAt": "2026-12-13",
   "productionBindings": [
     "Existing SquadAccounts",
@@ -25,7 +25,7 @@
     "kickoffAt": "2026-12-13T15:00:00+01:00",
     "status": "scheduled"
   },
-  "ratingsServiceVersion": "98013314-9a71-4005-a175-715116852c80",
+  "ratingsServiceVersion": "fc63554a-48e5-460f-b7cd-815a0cabfb95",
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
@@ -42,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "2acfc468-afbe-463d-90b6-2e94f78c35bd",
+  "previousVersionId": "1a1f100d-edf7-40a3-a36c-1f92c32bf57b",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -86,7 +86,7 @@
     "compactSteps": 3,
     "boldTapTargets": true
   },
-  "previousRatingsServiceVersion": "9b4568da-4fc9-4c45-b341-a848ff6fc2e3",
+  "previousRatingsServiceVersion": "98013314-9a71-4005-a175-715116852c80",
   "johnyEloCorrection": {
     "date": "2026-12-13",
     "targetElo": 775,
@@ -94,6 +94,43 @@
     "flag": "APPLY_JOHNY_775_20261213",
     "sourceCommit": "03b7cea",
     "status": "Deployed; activation on next ratings-object request; live audit verification pending",
-    "preserves": "Other players, calibration state, votes, archived match ratings, Fantasy prices and kickoff snapshots"
+    "preserves": "Other players, calibration state, votes, archived match ratings, Fantasy prices and kickoff snapshots",
+    "followedBy": "December 13 tournament -30 (775 -> 745 before subsequent Duels)"
+  },
+  "december13Results": {
+    "sourceCommit": "1c1b4c8",
+    "standings": [
+      {
+        "team": 2,
+        "points": 7,
+        "champions": true,
+        "eloPerPlayer": 30
+      },
+      {
+        "team": 4,
+        "points": 5,
+        "eloPerPlayer": 10
+      },
+      {
+        "team": 3,
+        "points": 4,
+        "eloPerPlayer": -10
+      },
+      {
+        "team": 1,
+        "points": 0,
+        "eloPerPlayer": -30
+      }
+    ],
+    "players": 28,
+    "matchesPlayedAdded": 3,
+    "mvpPending": true,
+    "contributionsPending": true,
+    "oneTimeKey": "tournament:2026-12-13:placement",
+    "flag": "APPLY_TOURNAMENT_20261213",
+    "eloAuditStatus": "Deployed; executes once on next ratings-object request. Public HTTP read blocked by environment; live audit verification pending.",
+    "ranking": "Stats Elo requires >4 season MP; Show top 10/20/40; only latest tournament deltas annotated",
+    "fantasySettlement": false,
+    "serviceWorkerRelease": "release-18"
   }
 }
