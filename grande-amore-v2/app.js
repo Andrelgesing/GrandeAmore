@@ -93,15 +93,60 @@
   });
 
   let installPrompt;
+  let installed = false;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('ga-install-dismissed') === '1'; } catch {}
+  const displayMode = matchMedia('(display-mode: standalone)');
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const embedded = /Instagram|FBAN|FBAV|WhatsApp|; wv\)|\bwv\b/i.test(ua);
+  const samsung = /SamsungBrowser/i.test(ua);
+  const firefox = /Firefox|FxiOS/i.test(ua);
+  const chrome = /Chrome|CriOS|Edg/i.test(ua);
+  const standalone = () => installed || displayMode.matches || navigator.standalone === true;
+  function updateInstall() {
+    const running = standalone();
+    $('#install-entry').hidden = running;
+    $('#install-banner').hidden = running || dismissed || !(ios || android);
+    $('#install-native').hidden = running || !installPrompt || !navigator.onLine || embedded;
+    $('#install-context').textContent = running ? 'You’re already using Grande Amore as an app.' : !navigator.onLine ? 'You’re offline. Reconnect to install Grande Amore.' : embedded ? 'You’re browsing inside another app.' : ios ? 'Installation on iPhone / iPad' : samsung ? 'Installation in Samsung Internet' : android ? 'Installation on Android' : 'Installation on your computer';
+    let steps;
+    if (embedded) steps = ['Open this browser’s menu and choose Open in browser, Safari or Chrome. If it is unavailable, copy this page’s link into your browser.', 'Open Install app in More for the steps in that browser.'];
+    else if (ios) steps = chrome ? ['Open the browser’s Share menu.', 'Choose Add to Home Screen if offered. Otherwise, open this link in Safari and tap Share → Add to Home Screen.', 'Enable Open as Web App if offered, then tap Add.'] : firefox ? ['Open this link in Safari.', 'Tap Share → Add to Home Screen.', 'Enable Open as Web App if offered, then tap Add.'] : ['In Safari, tap Share (the square with an upward arrow). It may be inside the browser menu.', 'Choose Add to Home Screen.', 'Enable Open as Web App if offered, then tap Add.'];
+    else if (samsung) steps = ['Tap Install Grande Amore below when available.', 'Otherwise, open the Samsung Internet menu (☰) and look for Add page to → Home screen or Install app.', 'Confirm Add or Install. Menu labels may vary by version.'];
+    else if (android) steps = firefox ? ['Open the browser menu (⋮).', 'Choose Install or Add to Home screen, then confirm.'] : ['Tap Install Grande Amore below when available.', 'Otherwise, open the browser menu (⋮) and choose Install app or Add to Home screen.', 'Confirm Install or Add. Menu labels may vary by version.'];
+    else steps = ['Use Install Grande Amore below when available.', 'Otherwise, look for Install app in your browser’s address bar or menu. In Safari on Mac, choose File → Add to Dock.'];
+    $('#install-steps').replaceChildren(...steps.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+    $('#install-steps').hidden = running;
+  }
+  $('#install-banner-open').addEventListener('click', () => { updateInstall(); showDialog('#install-dialog'); });
+  $('#install-entry').addEventListener('click', updateInstall);
+  $('#install-banner-dismiss').addEventListener('click', () => {
+    dismissed = true;
+    try { localStorage.setItem('ga-install-dismissed', '1'); } catch {}
+    updateInstall();
+  });
   addEventListener('beforeinstallprompt', event => {
-    event.preventDefault(); installPrompt = event; $('#install-native').hidden = false;
+    event.preventDefault(); installPrompt = event; updateInstall();
   });
   $('#install-native').addEventListener('click', async () => {
-    if (!installPrompt) return;
-    await installPrompt.prompt(); await installPrompt.userChoice;
-    installPrompt = null; $('#install-native').hidden = true;
+    const prompt = installPrompt;
+    if (!prompt || !navigator.onLine) return;
+    installPrompt = null;
+    $('#install-native').disabled = true;
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice.outcome === 'accepted') { dismissed = true; $('#install-dialog').close(); }
+    } catch { $('#install-context').textContent = 'Use the browser menu steps below to install.'; }
+    finally { $('#install-native').disabled = false; updateInstall(); }
   });
-  addEventListener('appinstalled', () => { installPrompt = null; $('#install-native').hidden = true; });
+  addEventListener('appinstalled', () => { installed = true; installPrompt = null; updateInstall(); $('#install-dialog').close(); });
+  displayMode.addEventListener('change', updateInstall);
+  addEventListener('online', updateInstall);
+  addEventListener('offline', updateInstall);
+  updateInstall();
 
   let reloading = false;
   let refreshBusy = false;

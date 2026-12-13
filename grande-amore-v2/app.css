@@ -111,3 +111,5 @@ html, body {overscroll-behavior-y:contain}
 .upcoming-player-list > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .upcoming-player-list img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .main-app-link { margin-left: auto; color: inherit; font-weight: 800; white-space: nowrap; }
+
+.install-banner{display:flex;align-items:center;gap:12px;padding:18px;margin:16px 0;background:#e8efdf;border:1px solid #c6d5bd;border-radius:16px;color:#173e32}.install-banner[hidden]{display:none}.install-banner div{flex:1;min-width:0}.install-banner p{margin:5px 0 0;font-size:13px}.install-banner button{min-height:44px;flex-shrink:0}.install-banner #install-banner-dismiss{background:transparent;border:0;font-size:25px;width:44px;color:inherit}#install-steps li{margin:14px 0;line-height:1.55}#install-entry[hidden],#install-native[hidden]{display:none}@media(max-width:480px){.install-banner{gap:6px;padding:12px}.install-banner .button{padding:10px;font-size:13px}.install-banner strong{font-size:14px}}

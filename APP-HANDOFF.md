@@ -189,6 +189,10 @@ Bump the service-worker cache release for public asset changes. Add intended new
 
 For `GA` team/MVP/results/stats/Elo work, read `docs/WEEKLY-MATCHDAY.md` and use dated inputs. The copied workflow refers to the legacy site's root-relative scripts and `online/` pipeline; reconcile these with current app source before executing them. Keep lineup preparation separate from publication and explicit Elo application. Do not fabricate goals/assists/results.
 
+## Installation guidance
+
+The mobile Home banner and More → Install app adapt to iPhone/iPad, Android, Samsung Internet and embedded browsers. Native installation is offered only after `beforeinstallprompt` and a user tap. Standalone/appinstalled detection hides installation entries; it cannot detect every installation from a regular browser tab. Dismissal is stored in `ga-install-dismissed`; More remains available. Offline state prevents the native install action. No account or Fantasy state is changed.
+
 ## Known issues and unfinished work
 
 - The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.
