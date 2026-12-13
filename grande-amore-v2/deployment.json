@@ -1,7 +1,7 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "b58d9788-6785-446d-87dd-3c066b2b56b5",
+  "versionId": "9fe27efd-843c-487b-ac90-91e19cf96692",
   "publishedAt": "2026-12-13",
   "productionBindings": [
     "Existing SquadAccounts",
@@ -16,7 +16,7 @@
   "fantasy": "Early access; saved squads and kickoff snapshots; historical test points kept separately from official points",
   "authServiceVersion": "e83c2689-d760-40fa-968d-3562921cbab3",
   "profiles": "Uploaded photos shared across Matches and Fantasy; own-card editing and first-sign-in linking preserved",
-  "upcomingMatch": "2026-12-13; 28 final attendees; Alessandro and Paolo replace Raul and Abdi; kickoff 15:00 Vienna",
+  "upcomingMatch": "2026-12-13; 28 final attendees; four approved teams and captains displayed; kickoff unchanged at 15:00 Vienna",
   "budgetEUR": 125000000,
   "captainSelection": "Player actions; C armband; dropdown removed",
   "lineupCapture": {
@@ -40,5 +40,22 @@
     "ST": 2
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
-  "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header"
+  "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
+  "previousVersionId": "b58d9788-6785-446d-87dd-3c066b2b56b5",
+  "teamsPublished": {
+    "date": "2026-12-13",
+    "teams": 4,
+    "players": 28,
+    "formation": "2\u20133\u20131 + GK",
+    "captains": [
+      "Enil",
+      "Giorgios",
+      "Davide Polli",
+      "Loay"
+    ],
+    "displayOnly": true,
+    "sourceCommit": "db622a034a3f74b5c93b48fbd59a7076ad5c2012",
+    "storageOwnerRedeployed": false,
+    "serviceWorkerRelease": "release-13"
+  }
 }
