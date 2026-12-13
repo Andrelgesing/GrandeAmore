@@ -15,7 +15,8 @@
       "/account-api/*",
       "/fantasy-api/*",
       "/shared-ratings/*",
-      "/club-api/*"
+      "/club-api/*",
+      "/mvp-api/*"
     ]
   },
   "observability": {
@@ -52,6 +53,10 @@
       {
         "name": "LOGIN",
         "class_name": "PreviewLogin"
+      },
+      {
+        "name": "MVP",
+        "class_name": "MvpPoll"
       }
     ]
   },
@@ -61,6 +66,12 @@
       "new_sqlite_classes": [
         "FantasyLeague",
         "PreviewLogin"
+      ]
+    },
+    {
+      "tag": "mvp-v1",
+      "new_sqlite_classes": [
+        "MvpPoll"
       ]
     }
   ]

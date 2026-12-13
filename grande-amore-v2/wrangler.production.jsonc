@@ -15,7 +15,8 @@
       "/account-api/*",
       "/fantasy-api/*",
       "/shared-ratings/*",
-      "/club-api/*"
+      "/club-api/*",
+      "/mvp-api/*"
     ]
   },
   "observability": {
@@ -53,6 +54,11 @@
       {
         "name": "LOGIN",
         "class_name": "PreviewLogin",
+        "script_name": "grande-amore-v2-preview"
+      },
+      {
+        "name": "MVP",
+        "class_name": "MvpPoll",
         "script_name": "grande-amore-v2-preview"
       }
     ]

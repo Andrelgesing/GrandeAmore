@@ -1,30 +1,23 @@
-<section class="weekly-mvp-stage" aria-label="MVP poll">
-  <button class="weekly-mvp-banner" type="button" aria-controls="weekly-mvp-ballot" aria-expanded="false">
-    <img src="assets/grandeamore-ballon-dor.svg" alt="">
-    <span class="weekly-mvp-caption">
-      <strong data-mvp-label></strong>
-      <span id="weekly-mvp-banner-status" role="status"></span>
-      <span id="weekly-mvp-banner-action">Open ballot</span>
-    </span>
-  </button>
+<section class="weekly-mvp-stage" aria-label="Matchday MVP voting">
+  <div class="weekly-mvp-banner">
+    <div class="mvp-trophy" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M29 15h42v22c0 18-9 28-21 28S29 55 29 37V15Zm0 7H16v10c0 14 9 21 21 21m34-31h13v10c0 14-9 21-21 21M50 65v17m-17 5h34M39 82h22" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="mvp-eyebrow" data-mvp-label></p>
+    <h2>Who owned<br>the <em>pitch?</em></h2>
+    <p class="mvp-intro">Pick the player who made the difference.</p>
+    <button id="weekly-mvp-open" class="mvp-primary" type="button">Vote for MVP</button>
+    <button id="weekly-mvp-banner-results" class="mvp-text-button" type="button">See results</button>
+    <p id="weekly-mvp-banner-status" role="status">Voting open · No account needed</p>
+  </div>
   <div class="weekly-mvp-ballot" id="weekly-mvp-ballot" hidden>
-    <header class="weekly-mvp-header">
-      <h2>Choose your MVP</h2>
-      <button type="button" class="button" id="weekly-mvp-back">Back to banner</button>
-    </header>
-    <p data-mvp-label></p>
-    <div class="weekly-mvp-grid" aria-label="Candidates by team"></div>
-    <section class="weekly-mvp-results" aria-label="Results" hidden></section>
-    <div class="weekly-mvp-footer">
-      <p role="status" id="weekly-mvp-status"></p>
-      <button type="button" class="button" id="weekly-mvp-view-results">View results</button>
-    </div>
+    <header class="weekly-mvp-header"><button id="weekly-mvp-back" type="button" class="mvp-back">← Back to the club</button><span data-mvp-label></span></header>
+    <h2 id="weekly-mvp-heading">Choose your MVP</h2>
+    <div class="weekly-mvp-tabs" role="tablist" aria-label="Matchday teams"></div>
+    <div class="weekly-mvp-grid" id="weekly-mvp-candidates" role="tabpanel"></div>
+    <section class="weekly-mvp-results" aria-label="MVP vote results" hidden></section>
+    <footer class="weekly-mvp-footer"><button id="weekly-mvp-continue" class="mvp-primary" type="button" disabled>Select a player</button><p id="weekly-mvp-status" role="status" aria-live="polite"></p><button id="weekly-mvp-view-results" class="mvp-text-button" type="button">See results</button></footer>
   </div>
   <dialog id="weekly-mvp-confirm" aria-labelledby="weekly-mvp-question">
-    <h2 id="weekly-mvp-question"></h2>
-    <form method="dialog">
-      <button class="button" value="yes">Yes</button>
-      <button class="button" value="no" autofocus>No</button>
-    </form>
+    <div id="weekly-mvp-confirm-avatar"></div><h2 id="weekly-mvp-question"></h2><p>Your vote is final. No account needed.</p>
+    <form method="dialog"><button class="mvp-primary" value="yes">Confirm vote</button><button class="mvp-back" value="no" autofocus>Go back</button></form>
   </dialog>
 </section>

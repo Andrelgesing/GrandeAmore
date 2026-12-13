@@ -7,9 +7,10 @@ export default defineConfig({
    compatibilityDate:'2026-12-08',
    durableObjects:{
     FANTASY:{className:'FantasyLeague',useSQLite:true},
-    LOGIN:{className:'PreviewLogin',useSQLite:true}
+    LOGIN:{className:'PreviewLogin',useSQLite:true},
+    MVP:{className:'MvpPoll',useSQLite:true}
    }
   }
  })],
- test:{include:['checks/fantasy-server.test.mjs']}
+ test:{include:['checks/fantasy-server.test.mjs','checks/mvp-server.test.mjs']}
 });

@@ -189,6 +189,8 @@ For `GA` team/MVP/results/stats/Elo work, read `docs/WEEKLY-MATCHDAY.md` and use
 
 ## Known issues and unfinished work
 
+- The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.
+
 - Fantasy is early access. Confirmed future match results do not yet have a complete official ingestion/settlement admin workflow. Historical `settle` is deliberately disabled in the live competition. `engine.mjs` supports scoring partial teams and market updates, and kickoff snapshots are stored, but do not promise official points are automatically published after a match. Build/verify that workflow before the first official settlement; do not enable historical replay as a shortcut.
 - Existing historical test points are retained but filtered from official season totals. Do not erase them or reinterpret them as official points.
 - Match date strings in some Fantasy headings and filters are hardcoded for December 13. Update these together with `upcoming.js` for the next fixture. No final teams are assigned yet.
