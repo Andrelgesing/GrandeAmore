@@ -75,6 +75,8 @@ Cloudflare account ID is recorded in Wrangler configs. Resource names/IDs are co
 | `grande-amore-app` | `LOGIN` | `PreviewLogin` in **`grande-amore-v2-preview`** |
 | `grande-amore-v2-preview` | `ACCOUNTS`, `ACCOUNT_SERVICE` | Same existing account service |
 | `grande-amore-v2-preview` | `FANTASY`, `LOGIN` | Own original SQLite classes; migration tag `fantasy-v1` |
+| `grande-amore-app` | `MVP` | `MvpPoll` in **`grande-amore-v2-preview`** |
+| `grande-amore-v2-preview` | `MVP` | New separate SQLite `MvpPoll`; migration tag `mvp-v1` |
 | `grande-amore-pilot` | `ACCOUNTS` | Own `SquadAccounts`; existing migration tag `v1` |
 | `grande-amore-pilot` | `LIVE_RANKINGS`, `LIVE_RATINGS` | `Rankings` DO and service in `grande-amore-ratings` |
 | `grande-amore-ratings` | `RANKINGS` | Own original `Rankings` SQLite class; existing migration tag `v1` |

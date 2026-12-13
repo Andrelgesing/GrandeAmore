@@ -1,12 +1,13 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "9fe27efd-843c-487b-ac90-91e19cf96692",
+  "versionId": "39020f1c-997b-4939-b633-2fc082369c99",
   "publishedAt": "2026-12-13",
   "productionBindings": [
     "Existing SquadAccounts",
     "Existing FantasyLeague",
-    "Existing PreviewLogin"
+    "Existing PreviewLogin",
+    "New isolated MvpPoll owned by preview"
   ],
   "authentication": "Existing Google accounts and linked player cards connected",
   "feedback": "device local with JSON export",
@@ -28,7 +29,7 @@
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
-  "previewStorageVersion": "59dee956-324e-455c-8f68-6006a702a571",
+  "previewStorageVersion": "79e2ed36-35fe-4339-8c24-e377204e782c",
   "previousAppForwarding": "Automatic on next online page load; ?legacy=1 preserves exports",
   "appIcon": "Original green GA/FC icon; fresh URLs for manifest, iPhone and browser",
   "fantasyTeamCounts": "Public fixture endpoint returns aggregate total, complete and incomplete saved teams",
@@ -41,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "b58d9788-6785-446d-87dd-3c066b2b56b5",
+  "previousVersionId": "9fe27efd-843c-487b-ac90-91e19cf96692",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -57,5 +58,19 @@
     "sourceCommit": "db622a034a3f74b5c93b48fbd59a7076ad5c2012",
     "storageOwnerRedeployed": false,
     "serviceWorkerRelease": "release-13"
+  },
+  "previousPreviewStorageVersion": "59dee956-324e-455c-8f68-6006a702a571",
+  "mvpVoting": {
+    "poll": "mvp-2026-12-13",
+    "open": true,
+    "signInRequired": false,
+    "timer": false,
+    "playerPhotos": true,
+    "duelsBelow": true,
+    "storageClass": "MvpPoll",
+    "migrationTag": "mvp-v1",
+    "sourceCommit": "6c80a8a",
+    "serviceWorkerRelease": "release-14",
+    "liveHttpVerification": "Blocked by environment egress 403; deployments and unchanged existing namespace identities verified via Cloudflare API"
   }
 }
