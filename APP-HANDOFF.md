@@ -191,7 +191,7 @@ For `GA` team/MVP/results/stats/Elo work, read `docs/WEEKLY-MATCHDAY.md` and use
 
 ## Installation guidance
 
-The mobile Home banner and More → Install app adapt to iPhone/iPad, Android, Samsung Internet and embedded browsers. A manual phone/browser selector exposes six detailed guides (Apple Safari/Chrome/Firefox and Android Chrome/Firefox/Samsung Internet), including iPhone Chrome’s Share → View More → Add to Home Screen flow and Firefox’s Safari fallback. Native installation is offered only after `beforeinstallprompt` and a user tap. Standalone/appinstalled detection hides installation entries; it cannot detect every installation from a regular browser tab. Dismissal is stored in `ga-install-dismissed`; More remains available. Offline state prevents the native install action. No account or Fantasy state is changed.
+The mobile Home banner and More → Install app adapt to iPhone/iPad, Android, Samsung Internet and embedded browsers. Two icon-based pickers select iOS/Android, then a supported browser, initialized from detection. Each guide has three compact steps with bold tap targets, including iPhone Chrome’s Share → View More → Add to Home Screen flow and a Safari fallback hint. Native installation is offered only after `beforeinstallprompt` and a user tap. Standalone/appinstalled detection hides installation entries; it cannot detect every installation from a regular browser tab. Dismissal is stored in `ga-install-dismissed`; More remains available. Offline state prevents the native install action. No account or Fantasy state is changed.
 
 ## Known issues and unfinished work
 

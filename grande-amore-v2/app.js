@@ -104,54 +104,55 @@
   const samsung = /SamsungBrowser/i.test(ua);
   const firefox = /Firefox|FxiOS/i.test(ua);
   const chrome = /Chrome|CriOS|Edg/i.test(ua);
+  let installOS = ios ? 'apple' : 'android';
+  let installBrowser = samsung && android ? 'samsung' : firefox ? 'firefox' : chrome ? 'chrome' : ios ? 'safari' : 'chrome';
   const standalone = () => installed || displayMode.matches || navigator.standalone === true;
   function updateInstall() {
     const running = standalone();
     $('#install-entry').hidden = running;
     $('#install-banner').hidden = running || dismissed || !(ios || android);
     $('#install-native').hidden = running || !installPrompt || !navigator.onLine || embedded;
-    $('#install-context').textContent = running ? 'You’re already using Grande Amore as an app.' : !navigator.onLine ? 'You’re offline. Reconnect to install Grande Amore.' : embedded ? 'You’re browsing inside another app.' : ios ? 'Installation on iPhone / iPad' : samsung ? 'Installation in Samsung Internet' : android ? 'Installation on Android' : 'Installation on your computer';
+    $('#install-context').textContent = running ? 'You’re already using Grande Amore as an app.' : !navigator.onLine ? 'You’re offline. Reconnect to install Grande Amore.' : embedded ? 'You’re browsing inside another app.' : 'Add Grande Amore to your Home Screen.';
     const guides = {
-      'apple-safari': {
-        label: 'iPhone / iPad · Safari',
-        steps: ['Open the Grande Amore link in Safari, then close this instructions panel so you can see Safari’s toolbar.', 'Tap Share: the square with an arrow pointing up. If it is not visible, tap Safari’s More button (…) beside the address bar, then Share.', 'In the share sheet, swipe up to expand it. Scroll down through the list of actions below the app icons until you find Add to Home Screen.', 'Tap Add to Home Screen. If it is missing, scroll to Edit Actions and look for Add to Home Screen there, or open the link in a regular Safari tab and try again.', 'Keep the name Grande Amore. Switch on Open as Web App if that option appears, then tap Add at the top right.', 'Return to your phone’s Home Screen and tap the new Grande Amore icon to open the app.']
-      },
-      'apple-chrome': {
-        label: 'iPhone / iPad · Chrome',
-        steps: ['Open Grande Amore in Chrome, then close this instructions panel.', 'Tap Share (the square with an upward arrow). If you cannot see it, open Chrome’s menu (…) and choose Share.', 'Tap View More to open the full iPhone share sheet, if Chrome shows that option.', 'Swipe up to expand the share sheet, then scroll down the action list and tap Add to Home Screen.', 'Keep the name Grande Amore. Enable Open as Web App if offered, then tap Add.', 'Open the new Grande Amore icon from your Home Screen. If Add to Home Screen is missing, copy the link into Safari and use the Safari guide instead.']
-      },
-      'apple-firefox': {
-        label: 'iPhone / iPad · Firefox',
-        steps: ['Open Grande Amore in Firefox, then close this instructions panel.', 'Open Firefox’s menu (☰ or …, depending on your version) and tap Share. You may also have a Share icon beside the address bar.', 'If View More or More appears, tap it to open the full iPhone share sheet. Swipe up to expand it and scroll down the action list.', 'Choose Add to Home Screen if it is available. Keep the name Grande Amore, enable Open as Web App if offered, and tap Add.', 'If Firefox does not offer Add to Home Screen, copy the page link from the Share menu. Open Safari, paste it into the address bar and open the page.', 'In Safari, tap Share → scroll down → Add to Home Screen → enable Open as Web App if offered → Add. Open the new icon from your Home Screen.']
-      },
-      'android-chrome': {
-        label: 'Samsung / Android · Chrome',
-        steps: ['Open Grande Amore in Chrome, then close this instructions panel.', 'If the Install Grande Amore button is shown here, you can tap it and confirm Install in the browser’s prompt.', 'Otherwise, tap Chrome’s three-dot menu (⋮), usually at the top right beside the address bar.', 'Scroll through the menu and tap Add to Home screen or Install app. If another choice appears, select Install.', 'Confirm Install. If Chrome offers Create shortcut instead, that adds a browser shortcut rather than the full installed app.', 'Find Grande Amore on your Home Screen or in your apps list. On Samsung, swipe up from the Home Screen to see your apps; touch and hold the icon to add it to Home.']
-      },
-      'android-firefox': {
-        label: 'Samsung / Android · Firefox',
-        steps: ['Open Grande Amore in Firefox, then close this instructions panel.', 'Tap Firefox’s three-dot menu (⋮). It may be at the bottom right or top right, depending on your toolbar settings.', 'Look for Install and tap it. Some versions call this Add to Home screen.', 'Confirm Add or Install in the next panel. If Android asks where to place the icon, tap Add automatically or drag it to your Home Screen.', 'Open Grande Amore from the new icon. If only a shortcut is offered, you can use it, or open the same link in Chrome for its app-install option.']
-      },
-      'android-samsung': {
-        label: 'Samsung / Android · Samsung Internet',
-        steps: ['Open Grande Amore in Samsung Internet, then close this instructions panel.', 'Tap the menu with three horizontal lines (☰), usually at the bottom right.', 'Choose Add page to, then Home screen. If you see Install app instead, choose that.', 'Keep the name Grande Amore and tap Add or Install. Confirm Add again if Android asks to place the icon.', 'You may also see an install icon beside the address bar; tapping it can open the same installation prompt.', 'Return to your Home Screen and open Grande Amore. If you received only a website shortcut, try opening this link in Chrome and choose Install app there.']
-      }
+      'apple-safari': ['Tap **Share** (square with ↑). If hidden, tap **…** → **Share**.', 'Expand the share sheet and scroll down to **Add to Home Screen**.', 'Enable **Open as Web App** if offered, then tap **Add**.'],
+      'apple-chrome': ['Tap **Share** (square with ↑), or **…** → **Share**.', 'Tap **View More** if shown. Expand the share sheet and scroll to **Add to Home Screen**.', 'Enable **Open as Web App** if offered, then tap **Add**.'],
+      'apple-firefox': ['Tap **☰** or **…** → **Share**.', 'Tap **View More** or **More** if shown, then scroll to **Add to Home Screen**.', 'Enable **Open as Web App** if offered, then tap **Add**.'],
+      'android-chrome': ['Tap **⋮** at the top right.', 'Choose **Add to Home screen** → **Install**, or **Install app**.', 'Confirm **Install**. Open the new Grande Amore icon.'],
+      'android-firefox': ['Tap **⋮** at the bottom or top right.', 'Choose **Install** or **Add to Home screen**.', 'Confirm **Add** / **Install**, then **Add automatically** if asked.'],
+      'android-samsung': ['Tap **☰** at the bottom right.', 'Choose **Add page to** → **Home screen**, or **Install app**.', 'Tap **Add** / **Install**, then confirm **Add** if asked.']
     };
-    const selector = $('#install-guide');
-    if (!selector.value) selector.value = ios ? (firefox ? 'apple-firefox' : chrome ? 'apple-chrome' : 'apple-safari') : android ? (samsung ? 'android-samsung' : firefox ? 'android-firefox' : 'android-chrome') : 'desktop';
-    const guide = guides[selector.value];
-    let steps;
-    if (embedded) steps = ['Close this panel and open the menu (…) in WhatsApp, Instagram or the app showing this page.', 'Choose Open in browser, Open in Safari or Open in Chrome if available. Otherwise, copy the page link and paste it into Safari, Chrome or Firefox.', 'In that browser, open More → Install app in Grande Amore and follow the guide for your phone and browser.'];
-    else if (guide) {
-      steps = guide.steps;
-      if (!running && navigator.onLine) $('#install-context').textContent = guide.label + ' — follow each step below.';
-    } else steps = ['Use Install Grande Amore below when available.', 'Otherwise, look for Install app in your browser’s address bar or menu. In Safari on Mac, choose File → Add to Dock.'];
-    selector.hidden = running;
-    $('#install-guide-label').hidden = running;
-    $('#install-steps').replaceChildren(...steps.map(text => { const li = document.createElement('li'); li.textContent = text; return li; }));
+    if (installOS === 'apple' && installBrowser === 'samsung') installBrowser = 'safari';
+    if (installOS === 'android' && installBrowser === 'safari') installBrowser = 'chrome';
+    document.querySelectorAll('[data-install-os]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.installOs === installOS)));
+    document.querySelectorAll('[data-install-browser]').forEach(button => {
+      const browser = button.dataset.installBrowser;
+      button.hidden = (browser === 'safari' && installOS !== 'apple') || (browser === 'samsung' && installOS !== 'android');
+      button.setAttribute('aria-pressed', String(browser === installBrowser));
+    });
+    $('#install-choices').hidden = running;
+    let steps = guides[installOS + '-' + installBrowser];
+    let hint = installOS === 'apple' ? 'Open the new Grande Amore icon from your Home Screen.' : 'If only Create shortcut is offered, it adds a website shortcut.';
+    if (installOS === 'apple' && installBrowser === 'safari') hint = 'Missing Add to Home Screen? Check Edit Actions at the bottom of the share sheet.';
+    if (installOS === 'apple' && installBrowser !== 'safari') hint = 'Missing Add to Home Screen? Copy the link into Safari and follow the Safari guide.';
+    if (embedded) {
+      steps = ['Tap **…** → **Open in browser** (or **Open in Safari** / **Open in Chrome**).', 'If unavailable, **Copy link** and paste it into your browser. Then open Grande Amore’s **More** → **Install app**.'];
+      hint = 'Installation is usually unavailable inside WhatsApp or Instagram.';
+    }
+    // Only our static button labels become markup; no browser or profile strings enter HTML.
+    $('#install-steps').replaceChildren(...steps.map(text => {
+      const li = document.createElement('li');
+      text.split(/(\*\*.*?\*\*)/g).filter(Boolean).forEach(part => {
+        if (part.startsWith('**')) { const strong = document.createElement('strong'); strong.textContent = part.slice(2, -2); li.append(strong); }
+        else li.append(document.createTextNode(part));
+      });
+      return li;
+    }));
+    $('#install-guide-hint').textContent = hint;
+    $('#install-guide-hint').hidden = running;
     $('#install-steps').hidden = running;
   }
-  $('#install-guide').addEventListener('change', updateInstall);
+  document.querySelectorAll('[data-install-os]').forEach(button => button.addEventListener('click', () => { installOS = button.dataset.installOs; updateInstall(); }));
+  document.querySelectorAll('[data-install-browser]').forEach(button => button.addEventListener('click', () => { installBrowser = button.dataset.installBrowser; updateInstall(); }));
   $('#install-banner-open').addEventListener('click', () => { updateInstall(); showDialog('#install-dialog'); });
   $('#install-entry').addEventListener('click', updateInstall);
   $('#install-banner-dismiss').addEventListener('click', () => {
