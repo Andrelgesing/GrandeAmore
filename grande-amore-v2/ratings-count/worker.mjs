@@ -783,6 +783,21 @@ var Rankings = class {
           await tx.put("revision", beforeRevision + 1);
           changed = true;
         }
+        const johnyCorrectionKey = "elo-correction:2026-12-13:johny-775:v1";
+        if (env.APPLY_JOHNY_775_20261213 === "true" && !await tx.get(johnyCorrectionKey)) {
+          if (!ratings.Johny || !Number.isFinite(ratings.Johny.elo)) throw new Error("Missing Johny rating");
+          const before = structuredClone(ratings.Johny);
+          const beforeRevision = await tx.get("revision") || 0;
+          ratings.Johny.elo = 775;
+          await tx.put(johnyCorrectionKey, {
+            date: "2026-12-13", player: "Johny", rule: "owner-approved-rating-correction",
+            targetElo: 775, before, after: structuredClone(ratings.Johny),
+            beforeRevision, revision: beforeRevision + 1, at: Date.now()
+          });
+          await tx.put("revision", beforeRevision + 1);
+          changed = true;
+          console.log(JSON.stringify({ event: "johny-elo-correction", before: before.elo, after: 775, revision: beforeRevision + 1 }));
+        }
         if (changed) await tx.put("ratings", ratings);
         if (!calibrationEnabled) await tx.put(calibrationMigration, true);
         if (!await tx.get(archiveBaseline)) await tx.put(archiveBaseline, await snapshot(tx));
