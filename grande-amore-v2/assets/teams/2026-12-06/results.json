@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-06",
+  "type": "Match",
+  "participants": [
+    "AlexG",
+    "Ali",
+    "Hay",
+    "Loay",
+    "Othon",
+    "Giorgios",
+    "Johny",
+    "Alexandros",
+    "Andre",
+    "Shahrom",
+    "Lucas",
+    "Omar",
+    "fabian",
+    "Darius",
+    "Teodor",
+    "Baraa",
+    "Jack"
+  ],
+  "matchesPlayed": 2,
+  "playerPoints": {
+    "AlexG": 3,
+    "Ali": 3,
+    "Hay": 3,
+    "Loay": 3,
+    "Othon": 3,
+    "Giorgios": 3,
+    "Johny": 3,
+    "Alexandros": 3,
+    "Andre": 3,
+    "Shahrom": 6,
+    "Lucas": 3,
+    "Omar": 3,
+    "fabian": 3,
+    "Darius": 3,
+    "Teodor": 3,
+    "Baraa": 3,
+    "Jack": 3
+  },
+  "eloAdjustments": {
+    "AlexG": 0,
+    "Ali": 0,
+    "Hay": 0,
+    "Loay": 0,
+    "Othon": 0,
+    "Giorgios": 0,
+    "Johny": 0,
+    "Alexandros": 0,
+    "Andre": 0,
+    "Shahrom": 20,
+    "Lucas": 0,
+    "Omar": 0,
+    "fabian": 0,
+    "Darius": 0,
+    "Teodor": 0,
+    "Baraa": 0,
+    "Jack": 0
+  },
+  "goals": {
+    "Shahrom": 4,
+    "Loay": 2,
+    "Baraa": 2,
+    "fabian": 2,
+    "Jack": 1,
+    "Ali": 1
+  },
+  "assists": {
+    "Loay": 3,
+    "fabian": 3,
+    "Shahrom": 1
+  },
+  "contributionsPending": false,
+  "note": "User-approved individual awards; goals and assists expected on 7 December. No match score or winning team supplied.",
+  "mvp": {
+    "player": "Shahrom",
+    "label": "Shahrom"
+  }
+}

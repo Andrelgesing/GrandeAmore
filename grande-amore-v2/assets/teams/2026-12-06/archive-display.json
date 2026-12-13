@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-06",
+  "teams": [
+    [
+      "Ali",
+      "Hay",
+      "Shahrom",
+      "Loay",
+      "Othon",
+      "Giorgios",
+      "Johny",
+      "Alexandros",
+      "AlexG"
+    ],
+    [
+      "Shahrom",
+      "Lucas",
+      "Omar",
+      "fabian",
+      "Darius",
+      "Teodor",
+      "Baraa",
+      "Jack",
+      "Andre"
+    ]
+  ],
+  "rolesByTeam": [
+    [
+      "ST",
+      "ST",
+      "ST",
+      "CM",
+      "CM",
+      "CB",
+      "CB",
+      "CB",
+      "GK"
+    ],
+    [
+      "ST",
+      "ST",
+      "CM",
+      "CM",
+      "CB",
+      "CB",
+      "CB",
+      "CB",
+      "GK"
+    ]
+  ],
+  "standings": [
+    {
+      "team": 1,
+      "points": 3
+    },
+    {
+      "team": 2,
+      "points": 3
+    }
+  ],
+  "photos": {
+    "AlexG": "players/alexg.jpg",
+    "Andre": "players/andre.jpg",
+    "Darius": "players/darius.jpg",
+    "fabian": "players/fabian.jpg",
+    "Enil": "players/enil.jpg",
+    "gabi": "players/gabi.jpg",
+    "Daniel": "players/daniel.jpg",
+    "Levi": "players/levi.jpg",
+    "Samu": "players/samu.jpg",
+    "Jack": "players/jack.jpg",
+    "Ali": "players/ali.jpg",
+    "Omar": "players/omar.jpg",
+    "Baraa": "players/baraa.jpg",
+    "Takunda": "players/takunda.jpg",
+    "Danilo": "players/danilo.jpg",
+    "davideb": "players/davideb.jpg",
+    "Nikita": "players/nikita.jpg",
+    "Damien": "players/damien.jpg",
+    "Milan": "players/Milan.jpeg",
+    "Mohamed": "players/mohamed.jpg",
+    "Paolo": "players/paolo.jpg",
+    "Fabien": "players/fabien_v.jpg",
+    "Lucas": "players/lucas.jpg",
+    "@~❄️": "players/snow.jpg",
+    "Shahrom": "players/shahrom.jpg",
+    "Loay": "players/loay.jpg",
+    "Hay": "players/hay.jpg",
+    "Giorgios": "players/giorgios.jpg",
+    "Manuel": "players/manuel.jpg",
+    "Momo": "players/momo.jpg",
+    "Alexandre": "players/alexander.jpg",
+    "Mostafa": "players/mostafa.jpg",
+    "Johny": "players/johny.jpg",
+    "Ronaldo": "players/ronaldo_2.jpg",
+    "Leandro": "players/leandro-cropped.jpg",
+    "Inca": "players/inca.jpg",
+    "Carlo": "players/carlo.jpg",
+    "Leo": "players/leo.jpg",
+    "Steve Alex": "players/stevealex.jpg",
+    "Ahmed": "players/ahmed.jpg",
+    "Teodor": "players/Teodor.jpg",
+    "Luka": "players/luka.jpg",
+    "Omar B": "players/OmarB.jpg",
+    "Laurenz": "players/laurenz.jpg",
+    "Davide Polli": "players/davide_polli.jpg",
+    "Philipp": "players/philipp.jpg",
+    "Othon": "players/othon.jpg"
+  }
+}

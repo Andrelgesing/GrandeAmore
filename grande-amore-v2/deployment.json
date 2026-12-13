@@ -1,0 +1,44 @@
+{
+  "url": "https://grande-amore-app.andrelgesing.workers.dev",
+  "worker": "grande-amore-app",
+  "versionId": "b58d9788-6785-446d-87dd-3c066b2b56b5",
+  "publishedAt": "2026-12-13",
+  "productionBindings": [
+    "Existing SquadAccounts",
+    "Existing FantasyLeague",
+    "Existing PreviewLogin"
+  ],
+  "authentication": "Existing Google accounts and linked player cards connected",
+  "feedback": "device local with JSON export",
+  "pwa": "standalone",
+  "wrangler": "4.171.1",
+  "appVersion": "2.0.0",
+  "fantasy": "Early access; saved squads and kickoff snapshots; historical test points kept separately from official points",
+  "authServiceVersion": "e83c2689-d760-40fa-968d-3562921cbab3",
+  "profiles": "Uploaded photos shared across Matches and Fantasy; own-card editing and first-sign-in linking preserved",
+  "upcomingMatch": "2026-12-13; 28 final attendees; Alessandro and Paolo replace Raul and Abdi; kickoff 15:00 Vienna",
+  "budgetEUR": 125000000,
+  "captainSelection": "Player actions; C armband; dropdown removed",
+  "lineupCapture": {
+    "date": "2026-12-13",
+    "kickoffAt": "2026-12-13T15:00:00+01:00",
+    "status": "scheduled"
+  },
+  "ratingsServiceVersion": "9b4568da-4fc9-4c45-b341-a848ff6fc2e3",
+  "liveClubRatings": true,
+  "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
+  "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
+  "previewStorageVersion": "59dee956-324e-455c-8f68-6006a702a571",
+  "previousAppForwarding": "Automatic on next online page load; ?legacy=1 preserves exports",
+  "appIcon": "Original green GA/FC icon; fresh URLs for manifest, iPhone and browser",
+  "fantasyTeamCounts": "Public fixture endpoint returns aggregate total, complete and incomplete saved teams",
+  "rulesScoringTable": "Goal and assist points by GK, CB, CM and ST",
+  "assistPoints": {
+    "GK": 6,
+    "CB": 4,
+    "CM": 3,
+    "ST": 2
+  },
+  "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
+  "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header"
+}

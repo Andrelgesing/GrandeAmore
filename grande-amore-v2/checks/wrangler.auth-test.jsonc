@@ -1,0 +1,40 @@
+{
+  "name": "ga-auth-local-test",
+  "main": "authenticated-test-worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/auth/*",
+      "/account-api/*",
+      "/fantasy-api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FANTASY",
+        "class_name": "FantasyLeague"
+      },
+      {
+        "name": "ACCOUNTS",
+        "class_name": "TestAccounts"
+      },
+      {
+        "name": "LOGIN",
+        "class_name": "PreviewLogin"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "FantasyLeague",
+        "TestAccounts",
+        "PreviewLogin"
+      ]
+    }
+  ]
+}

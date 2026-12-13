@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+.dev.vars*
+*.log
+settings.json
+deployments.json
+content.mime
+output/*
+!output/main-launch/
+output/main-launch/*
+!output/main-launch/legacy-migration.js
+.venv/

@@ -1,0 +1,7 @@
+{
+  "wrangler": "4.171.1",
+  "runtime": "Node 24",
+  "build": "python3 build.py",
+  "target": "grande-amore-v2-preview",
+  "config": "wrangler.jsonc"
+}

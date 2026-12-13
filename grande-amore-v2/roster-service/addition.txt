@@ -1,0 +1,6 @@
+
+roster.set("Ronan", {"name": "Ronan", "position": "ST", "elo": 1000});
+roster.set("Abdi", {"name": "Abdi", "position": "CM", "elo": 1000});
+roster.set("Constantin", {"name": "Constantin", "position": "CB", "elo": 1000});
+roster.set("Elsio", {"name": "Elsio", "position": "GK/CB/CM", "elo": 1000});
+roster.set("Alessandro", {"name": "Alessandro", "position": "CB", "elo": 1000});

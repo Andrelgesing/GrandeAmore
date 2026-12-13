@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {profileRoute} from '../server/profile.mjs';
+import {APP_ORIGIN} from '../server/auth.mjs';
+const token='a'.repeat(64);
+const make=(path,body,origin=APP_ORIGIN,logged=true)=>new Request(APP_ORIGIN+'/account-api/'+path,{method:body===undefined?'GET':'POST',headers:{Origin:origin,'Content-Type':'application/json',...(logged?{Cookie:'__Host-ga_v2_session='+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+function fixture(){const forwarded=[];return {forwarded,ACCOUNTS:{getByName:()=>({run:()=>({user:{player:'Loay',nickname:'Coach',admin:1},profiles:{Loay:{name:'Loay',stats:[]}},claimed:['Loay'],requests:[{private:'admin only'}],rename:null})})},ACCOUNT_SERVICE:{fetch:async(url,init)=>{forwarded.push({url,init});return Response.json({});}}};}
+test('card state excludes admin queues and session tokens',async()=>{const r=await profileRoute(make('card'),fixture(),new URL(APP_ORIGIN+'/account-api/card'));const s=await r.json();assert.equal(s.player,'Loay');assert.equal(s.requests,undefined);assert.equal(s.user,undefined);assert.ok(!JSON.stringify(s).includes(token));assert.equal(r.headers.get('Cache-Control'),'no-store');});
+test('signed-out and cross-site profile mutations rejected before forwarding',async()=>{const env=fixture();for(const [r,status] of [[make('edit',{},APP_ORIGIN,false),401],[make('claim',{player:'Loay'},'https://evil.invalid'),403]])assert.equal((await profileRoute(r,env,new URL(r.url))).status,status);assert.equal(env.forwarded.length,0);});
+test('only profile allowlist forwards with server-held session to original ownership checks',async()=>{const env=fixture();for(const action of ['claim','create-player','edit','rename']){const r=make(action,{name:'Name'});assert.equal((await profileRoute(r,env,new URL(r.url))).status,200);}assert.equal(env.forwarded.length,4);assert.equal(env.forwarded[0].init.headers.Cookie,'__Host-ga_session='+token);const r=make('unclaim',{});assert.equal(await profileRoute(r,env,new URL(r.url)),null);});
+test('oversized photo body rejected without forwarding',async()=>{const env=fixture(),r=make('edit',{photo:'a'.repeat(400001)});assert.equal((await profileRoute(r,env,new URL(r.url))).status,413);assert.equal(env.forwarded.length,0);});

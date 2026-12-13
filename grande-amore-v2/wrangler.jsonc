@@ -1,0 +1,67 @@
+{
+  "name": "grande-amore-v2-preview",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "python3 build.py"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/auth/*",
+      "/account-api/*",
+      "/fantasy-api/*",
+      "/shared-ratings/*",
+      "/club-api/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    },
+    "redact_query_string": true
+  },
+  "account_id": "2e4d25b9d3de1dfa5d8753027089541c",
+  "services": [
+    {
+      "binding": "ACCOUNT_SERVICE",
+      "service": "grande-amore-pilot"
+    }
+  ],
+  "main": "server/worker.mjs",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ACCOUNTS",
+        "class_name": "SquadAccounts",
+        "script_name": "grande-amore-pilot"
+      },
+      {
+        "name": "FANTASY",
+        "class_name": "FantasyLeague"
+      },
+      {
+        "name": "LOGIN",
+        "class_name": "PreviewLogin"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "fantasy-v1",
+      "new_sqlite_classes": [
+        "FantasyLeague",
+        "PreviewLogin"
+      ]
+    }
+  ]
+}

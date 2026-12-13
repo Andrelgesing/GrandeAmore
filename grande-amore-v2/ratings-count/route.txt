@@ -1,0 +1,10 @@
+    if (path === "/duel-stats" && request.method === "GET") return this.ctx.storage.transaction(async (tx) => {
+      let votes = 0, startAfter;
+      while (true) {
+        const entries = await tx.list({ prefix: "vote:", limit: 1000, noCache: true, ...(startAfter ? { startAfter } : {}) });
+        votes += entries.size;
+        if (entries.size < 1000) break;
+        startAfter = [...entries.keys()].at(-1);
+      }
+      return Response.json({ votes, revision: await tx.get("revision") || 0, asOf: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
+    });

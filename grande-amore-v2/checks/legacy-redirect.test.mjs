@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const code=fs.readFileSync('output/main-launch/legacy-migration.js','utf8');
+function destination(hostname,search='',hash=''){let target=null;vm.runInNewContext(code,{URLSearchParams,location:{hostname,search,hash,replace:url=>target=url}});return target;}
+test('old website points normal club links to the main app',()=>{assert.equal(destination('andrelgesing.github.io','','#matches'),'https://grande-amore-app.andrelgesing.workers.dev/#matches');assert.equal(destination('andrelgesing.github.io','','#unexpected'),'https://grande-amore-app.andrelgesing.workers.dev/#home');});
+test('fallback and original Google callbacks remain available and account asset host is unaffected',()=>{assert.equal(destination('andrelgesing.github.io','?legacy=1'),null);assert.equal(destination('andrelgesing.github.io','','#ga-code=secret'),null);assert.equal(destination('andrelgesing.github.io','?sign-in=success'),null);assert.equal(destination('grande-amore-pilot.andrelgesing.workers.dev'),null);});

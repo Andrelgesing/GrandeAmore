@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ronan",
+    "position": "ST",
+    "elo": 1000,
+    "initialStars": 3,
+    "duels": false,
+    "roleAssignment": "Random temporary position approved by user on 2026-12-12"
+  },
+  {
+    "name": "Abdi",
+    "position": "CM",
+    "elo": 1000,
+    "initialStars": 3,
+    "duels": false,
+    "roleAssignment": "Random temporary position approved by user on 2026-12-12"
+  },
+  {
+    "name": "Constantin",
+    "position": "CB",
+    "elo": 1000,
+    "initialStars": 3,
+    "duels": false,
+    "roleAssignment": "Random temporary position approved by user on 2026-12-12"
+  },
+  {
+    "name": "Elsio",
+    "position": "GK/CB/CM",
+    "elo": 1000,
+    "initialStars": 3,
+    "duels": false,
+    "roleAssignment": "User-specified",
+    "fantasyPosition": "GK"
+  },
+  {
+    "name": "Alessandro",
+    "position": "CB",
+    "initialElo": 1000,
+    "startingStars": 3,
+    "duels": false
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "sourceChat": "Review Grande Amore Website",
+  "development": {
+    "mode": "local first, separate V2",
+    "productionReleaseRequiresExplicitApproval": true,
+    "preserve": [
+      "historical fixtures",
+      "statistics",
+      "Elo",
+      "player identities",
+      "Google-only login",
+      "user-player associations",
+      "administrator permissions"
+    ],
+    "priority": "phone-first PWA",
+    "feedback": "bug reports, improvement suggestions and feature requests",
+    "optionalLater": [
+      "feedback admin workflow",
+      "screenshots",
+      "community feature voting",
+      "push notifications"
+    ]
+  },
+  "fantasy": {
+    "status": "Google-linked shared historical test league with server-validated saves",
+    "ownership": "shared",
+    "goalkeepers": "free; choose one per matchday; earns points",
+    "squad": "7 total: 6 outfield starters + 1 free goalkeeper; no substitutes",
+    "formations": [
+      "2-3-1",
+      "3-2-1",
+      "2-2-2"
+    ],
+    "transfers": "unlimited between matchdays",
+    "positions": "multiple eligible positions",
+    "captainMultiplier": 1.5,
+    "substitutions": "None; absent players score zero",
+    "initialPrices": "Elo based",
+    "laterPriceChanges": "match performance based",
+    "selfPurchaseAndSaleMultiplier": 1,
+    "competition": "cumulative season points",
+    "visualDirection": "navy with orange and turquoise cubist artwork and lime controls; separate from club identity",
+    "unconfirmed": [
+      "valuation calibration",
+      "performance scoring",
+      "price volatility",
+      "multi-position scoring",
+      "captain replacement",
+      "rounding",
+      "deadline",
+      "retrospective corrections"
+    ],
+    "previewDefaults": {
+      "budgetEUR": 125000000,
+      "scoring": "Provisional historical replay; see Rules",
+      "priceChangeCap": 0.05,
+      "captainFallback": "No bonus if captain absent",
+      "multiPositionScoring": "submitted lineup position",
+      "sharedBackend": "Connected to isolated FantasyLeague SQLite Durable Object",
+      "squadStructure": "7 starters including GK, no substitutes; 2-3-1, 3-2-1, 2-2-2",
+      "referencePriceGC": 16000000,
+      "lineupSubmission": "Automatic server capture at kickoff; no manual lock",
+      "nextKickoff": "2026-12-13T15:00:00+01:00 (confirmed)"
+    },
+    "selfPurchaseAndSaleRule": "User removed self discount: all coaches buy and sell at the same full market price",
+    "coachIdentity": "Automatically assigned from the verified Google account’s existing linked player card"
+  },
+  "release": {
+    "mainUrl": "https://grande-amore-app.andrelgesing.workers.dev",
+    "sharedClubRatings": true,
+    "googleAndExistingPlayerCards": true,
+    "preserveFantasyNamespaces": true,
+    "fantasyStage": "early-access",
+    "officialPoints": "Only confirmed official results; historical test points preserved separately"
+  },
+  "nextMatch": {
+    "date": "2026-12-13",
+    "kickoffAt": "2026-12-13T15:00:00+01:00",
+    "attendanceCount": 28,
+    "newRosterOnly": [
+      "Ronan",
+      "Abdi",
+      "Constantin",
+      "Elsio"
+    ],
+    "fantasyPositionOverrides": {
+      "Elsio": [
+        "GK"
+      ]
+    },
+    "clubPositions": {
+      "Elsio": [
+        "GK",
+        "CB",
+        "CM"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "grande-amore-app",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "python3 build.py",
+    "build:production": "python3 build.py --production",
+    "dev": "python3 serve.py",
+    "test": "node --test checks/auth-handoff.test.mjs checks/duel-count.test.mjs checks/fantasy-engine.test.mjs checks/gleb-ratings-migration.test.mjs checks/legacy-redirect.test.mjs checks/main-launch.test.mjs checks/profile-api.test.mjs checks/sunday-roster.test.mjs",
+    "test:runtime": "vitest run",
+    "deploy:preview": "wrangler deploy --config wrangler.jsonc",
+    "deploy:production": "wrangler deploy --config wrangler.production.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1",
+    "vitest": "5.1.2",
+    "@cloudflare/vitest-plugin": "1.11.3"
+  }
+}

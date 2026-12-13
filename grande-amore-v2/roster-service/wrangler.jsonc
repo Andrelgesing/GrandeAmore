@@ -1,0 +1,51 @@
+{
+  "name": "grande-amore-pilot",
+  "account_id": "2e4d25b9d3de1dfa5d8753027089541c",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-06",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PUBLIC_SITE": "1"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ACCOUNTS",
+        "class_name": "SquadAccounts"
+      },
+      {
+        "name": "LIVE_RANKINGS",
+        "class_name": "Rankings",
+        "script_name": "grande-amore-ratings"
+      }
+    ]
+  },
+  "services": [
+    {
+      "binding": "LIVE_RATINGS",
+      "service": "grande-amore-ratings",
+      "environment": "production"
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "SquadAccounts"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  }
+}

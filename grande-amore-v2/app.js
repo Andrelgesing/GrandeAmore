@@ -1,0 +1,233 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const version = '2.0.0';
+  const feedbackKey = 'ga-v2-feedback';
+  const more = $('#more-dialog');
+  const showDialog = id => {
+    document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+    const dialog = $(id);
+    dialog.showModal();
+  };
+  $('#club-player-count').textContent = players.length;
+  const connection = () => {
+    $('#connection-status').textContent = navigator.onLine ? (PUBLIC_APP?'Live club data':'On this device') : 'Offline';
+  };
+  addEventListener('online', connection);
+  addEventListener('offline', connection);
+  connection();
+  $('#more-entry').addEventListener('click', () => showDialog('#more-dialog'));
+  more.addEventListener('close', () => $('#more-entry').setAttribute('aria-expanded', 'false'));
+  more.addEventListener('toggle', () => $('#more-entry').setAttribute('aria-expanded', String(more.open)));
+  document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  more.querySelectorAll('a').forEach(link => link.addEventListener('click', () => more.close()));
+  $('#arcade-link').addEventListener('click', () => setTimeout(() => $('#arcade').scrollIntoView({behavior: 'smooth', block: 'start'}), 0));
+  $('#install-entry').addEventListener('click', () => showDialog('#install-dialog'));
+  $('#feedback-entry').addEventListener('click', () => { renderFeedback(); showDialog('#feedback-dialog'); });
+
+  function filterPlayers() {
+    const query = $('#player-search').value.trim().toLocaleLowerCase();
+    const position = $('#position-filter').value;
+    let visible = 0;
+    for (const card of document.querySelectorAll('#player-grid > *, #substitutes-grid > *')) {
+      const player = players.find(p => card.querySelector('.player-name')?.textContent === p.name);
+      const matchesName = card.textContent.toLocaleLowerCase().includes(query);
+      const matchesPosition = !position || (player ? player.position.split('/').includes(position) : card.querySelector('.position')?.textContent.split('/').includes(position));
+      card.hidden = !matchesName || !matchesPosition;
+      if (!card.hidden && (card.closest('#player-grid') || !$('#substitutes-section').hidden)) visible++;
+    }
+    $('#search-status').textContent = `${visible} ${visible === 1 ? 'player' : 'players'} shown`;
+  }
+  $('#player-search').addEventListener('input', filterPlayers);
+  $('#position-filter').addEventListener('change', filterPlayers);
+  $('#substitutes-toggle').addEventListener('click', filterPlayers);
+  document.addEventListener('ratings-updated', filterPlayers);
+  filterPlayers();
+
+  function readFeedback() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(feedbackKey) || '[]');
+      return Array.isArray(entries) ? entries.filter(entry => entry && typeof entry.description === 'string') : [];
+    } catch { return []; }
+  }
+  function renderFeedback() {
+    const entries = readFeedback();
+    const list = $('#feedback-list');
+    list.replaceChildren();
+    if (!entries.length) {
+      const p = document.createElement('p'); p.textContent = 'No feedback saved yet.'; list.append(p);
+    }
+    for (const entry of [...entries].reverse()) {
+      const article = document.createElement('article');
+      const category = document.createElement('strong');
+      category.textContent = {bug:'Bug report',suggestion:'Suggestion',feature:'Feature request'}[entry.category] || 'Feedback';
+      const description = document.createElement('p'); description.textContent = entry.description;
+      const meta = document.createElement('small'); meta.textContent = `${new Date(entry.createdAt).toLocaleDateString('en-GB')} · ${entry.page} · Saved locally`;
+      article.append(category, description, meta); list.append(article);
+    }
+    $('#export-feedback').disabled = !entries.length;
+  }
+  $('#feedback-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const description = $('#feedback-description').value.trim();
+    if (description.length < 8) { $('#feedback-status').textContent = 'Please include at least 8 characters.'; return; }
+    try {
+      const entries = readFeedback();
+      entries.push({id:crypto.randomUUID(),category:$('#feedback-type').value,description,createdAt:new Date().toISOString(),page:location.hash || '#home',version,status:'new'});
+      localStorage.setItem(feedbackKey, JSON.stringify(entries));
+      form.reset(); renderFeedback();
+      $('#feedback-status').textContent = 'Saved on this device. Thank you for helping improve Grande Amore.';
+    } catch { $('#feedback-status').textContent = 'This browser could not save your feedback. Please copy your message before closing.'; }
+  });
+  $('#export-feedback').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify({version,feedback:readFeedback()}, null, 2)], {type:'application/json'}));
+    const link = document.createElement('a'); link.href = url; link.download = 'grande-amore-feedback.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('#reset-preview').addEventListener('click', () => {
+    if (!confirm('Reset the Arcade votes saved on this device? Feedback will be kept.')) return;
+    try { localStorage.removeItem('ga-v2-sandbox-ratings'); location.reload(); }
+    catch { $('#reset-preview').textContent = 'Unable to reset browser storage.'; }
+  });
+
+  let installPrompt;
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); installPrompt = event; $('#install-native').hidden = false;
+  });
+  $('#install-native').addEventListener('click', async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt(); await installPrompt.userChoice;
+    installPrompt = null; $('#install-native').hidden = true;
+  });
+  addEventListener('appinstalled', () => { installPrompt = null; $('#install-native').hidden = true; });
+
+  let reloading = false;
+  let refreshBusy = false;
+  const indicator = $('#pull-refresh');
+  function reloadOnce() {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  }
+  async function refreshApp() {
+    if (refreshBusy) return;
+    refreshBusy = true;
+    indicator.hidden = false;
+    indicator.textContent = navigator.onLine ? '↻ Refreshing…' : '↻ Reloading offline copy…';
+    indicator.classList.add('is-refreshing');
+    try {
+      const registration = await navigator.serviceWorker?.getRegistration();
+      if (registration && navigator.onLine) {
+        // Check for app updates, then activate a downloaded version before reloading.
+        await Promise.race([registration.update().catch(() => {}), new Promise(resolve => setTimeout(resolve, 6000))]);
+        if (registration.installing) {
+          await new Promise(resolve => {
+            const worker = registration.installing;
+            const timer = setTimeout(finish, 8000);
+            function finish() { clearTimeout(timer); worker.removeEventListener('statechange', changed); resolve(); }
+            function changed() { if (worker.state === 'installed' || worker.state === 'redundant') finish(); }
+            worker.addEventListener('statechange', changed);
+            changed();
+          });
+        }
+        if (registration.waiting) {
+          navigator.serviceWorker.addEventListener('controllerchange', reloadOnce, {once:true});
+          registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+          setTimeout(reloadOnce, 2500);
+          return;
+        }
+      }
+    } catch (_) {
+      // A network failure should still allow an offline reload.
+    }
+    reloadOnce();
+  }
+  $('#refresh-entry').addEventListener('click', () => { more.close(); refreshApp(); });
+
+  // Track only a single downward gesture begun at the top. Leave dialogs,
+  // controls, horizontal swipes and normal page scrolling alone.
+  let pull = null;
+  const threshold = 64;
+  function resetPull() {
+    pull = null;
+    if (!refreshBusy) { indicator.hidden = true; indicator.style.opacity = ''; }
+  }
+  document.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { resetPull(); return; }
+    if (refreshBusy || window.scrollY > 0 ||
+        document.querySelector('dialog[open]') ||
+        event.target.closest('button, a, input, select, textarea, [contenteditable], .table-wrap, .match-archive-figure')) return;
+    const touch = event.touches[0];
+    pull = {x:touch.clientX, y:touch.clientY, distance:0};
+  }, {passive:true});
+  document.addEventListener('touchmove', event => {
+    if (!pull) return;
+    if (event.touches.length !== 1 || window.scrollY > 0) { resetPull(); return; }
+    const touch = event.touches[0];
+    const dx = Math.abs(touch.clientX - pull.x);
+    const dy = touch.clientY - pull.y;
+    if (dy < 0 || (dx > 12 && dx > dy)) { resetPull(); return; }
+    if (dy < 12) return;
+    if (event.cancelable) event.preventDefault();
+    pull.distance = Math.min(110, dy * 0.5);
+    indicator.hidden = false;
+    indicator.style.opacity = String(Math.min(1, pull.distance / threshold));
+    indicator.textContent = pull.distance >= threshold ? '↻ Release to refresh' : '↓ Pull to refresh';
+  }, {passive:false});
+  document.addEventListener('touchend', () => {
+    const ready = pull && pull.distance >= threshold;
+    resetPull();
+    if (ready) refreshApp();
+  }, {passive:true});
+  document.addEventListener('touchcancel', resetPull, {passive:true});
+
+  // Never cache login, votes, or feedback API responses.
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('./service-worker.js').then(registration => {
+      const offerUpdate = () => { if (registration.waiting && navigator.serviceWorker.controller) $('#update-banner').hidden = false; };
+      offerUpdate();
+      registration.addEventListener('updatefound', () => {
+        registration.installing?.addEventListener('statechange', offerUpdate);
+      });
+      $('#apply-update').addEventListener('click', refreshApp);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!$('#update-banner').hidden) reloadOnce();
+      });
+    }).catch(async () => {
+      const existing = await navigator.serviceWorker.getRegistration().catch(() => null);
+      if (!navigator.onLine) connection();
+      else if (!existing) $('#connection-status').textContent = 'Offline setup unavailable';
+    });
+  }
+})();
+
+// The upcoming attendance list is shared with Fantasy; no teams or results are inferred.
+import('./upcoming.js').then(({UPCOMING})=>{
+ const host=document.querySelector('#matches-view');if(!host)return;
+ const section=document.createElement('section');section.className='upcoming-match';section.id='upcoming-match';
+ const title=document.createElement('h2');title.textContent='Next match · Sunday 13 December';
+ const note=document.createElement('p');note.textContent='Preliminary players · '+UPCOMING.players.length+' listed · Kickoff '+UPCOMING.time+' Vienna · Teams to be announced';
+ const list=document.createElement('div');list.className='upcoming-player-list';
+ function renderUpcomingPlayers(){list.replaceChildren();for(const id of UPCOMING.players){const base=players.find(p=>p.name===id),player=base?(window.localCardProfile?.(base)||base):window.grandeAmoreProfiles?.get(id);const item=document.createElement('div');item.dataset.player=id;const image=document.createElement('img');image.src=player?.photo||'player-placeholder.svg';image.alt='';const name=document.createElement('span');name.textContent=player?.name||UPCOMING.playerNames?.[id]||id;item.append(image,name);list.append(item);}}
+ renderUpcomingPlayers();addEventListener('club-profiles-updated',renderUpcomingPlayers);
+ section.append(title,note,list);host.prepend(section);
+}).catch(()=>{});
+
+if(PUBLIC_APP){
+ const strip=document.querySelector('.preview-strip');if(strip){const dot=strip.querySelector('.status-dot'),status=document.querySelector('#connection-status');strip.replaceChildren(dot,document.createTextNode(' Grande Amore '),status);}
+ document.querySelector('.fight-header p').textContent='Choose your winner. Your vote updates the club’s shared Elo ratings.';
+ document.querySelector('#more-dialog .small-note').textContent='Grande Amore · Club app. Fantasy is in early access.';
+ document.querySelector('#reset-preview').hidden=true;
+ document.querySelector('#install-dialog .small-note').textContent='Install from this address. Sign in with Google to access your player card and saved Fantasy squad.';
+ document.querySelector('#feedback-form .small-note').textContent='Feedback is saved on this device. Export it below and share it in our chat.';
+}
+
+if(!PUBLIC_APP && location.hostname==='grande-amore-v2-preview.andrelgesing.workers.dev'){
+ const target='https://grande-amore-app.andrelgesing.workers.dev/';
+ const query=new URLSearchParams(location.search);
+ const hash=/^#(?:home|players|matches|stats|season-2026-2027|fantasy(?:\/(?:home|team|market|matchday|league|rules))?)$/.test(location.hash)?location.hash:'#home';
+ if(!query.has('legacy')&&!query.has('sign-in')&&!location.hash.startsWith('#ga-code='))location.replace(target+hash);
+ const link=document.createElement('a');link.href=target;link.textContent='Open main app ↗';link.className='main-app-link';document.querySelector('.preview-strip')?.append(link);
+}

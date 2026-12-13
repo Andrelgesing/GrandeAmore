@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-13",
+  "title": "❄️ Cold Grande amore ❄️",
+  "time": "15:00",
+  "timeStatus": "Confirmed by user on 2026-12-10",
+  "source": "User-provided final attendance list, December 13, 2026",
+  "status": "Availability only; teams and roles not assigned",
+  "players": [
+    {
+      "number": 1,
+      "submittedName": "Davide",
+      "player": "Davide Polli"
+    },
+    {
+      "number": 2,
+      "submittedName": "loay",
+      "player": "Loay"
+    },
+    {
+      "number": 3,
+      "submittedName": "Hay",
+      "player": "Hay"
+    },
+    {
+      "number": 4,
+      "submittedName": "Omar",
+      "player": "Omar"
+    },
+    {
+      "number": 5,
+      "submittedName": "Georgios",
+      "player": "Giorgios"
+    },
+    {
+      "number": 6,
+      "submittedName": "Gabi",
+      "player": "gabi"
+    },
+    {
+      "number": 7,
+      "submittedName": "AlexG",
+      "player": "AlexG"
+    },
+    {
+      "number": 8,
+      "submittedName": "Darius",
+      "player": "Darius"
+    },
+    {
+      "number": 9,
+      "submittedName": "Enil",
+      "player": "Enil"
+    },
+    {
+      "number": 10,
+      "submittedName": "Baraa",
+      "player": "Baraa"
+    },
+    {
+      "number": 11,
+      "submittedName": "Iacob",
+      "player": "Iacob"
+    },
+    {
+      "number": 12,
+      "submittedName": "Alexandre",
+      "player": "Alexandre"
+    },
+    {
+      "number": 13,
+      "submittedName": "Teodor 🐘",
+      "player": "Teodor"
+    },
+    {
+      "number": 14,
+      "submittedName": "Gleb 🐍",
+      "player": "Gleb"
+    },
+    {
+      "number": 15,
+      "submittedName": "Ali",
+      "player": "Ali"
+    },
+    {
+      "number": 16,
+      "submittedName": "Damien",
+      "player": "Damien"
+    },
+    {
+      "number": 17,
+      "submittedName": "Alessandro",
+      "player": "Alessandro"
+    },
+    {
+      "number": 18,
+      "submittedName": "Luc",
+      "player": "Luc"
+    },
+    {
+      "number": 19,
+      "submittedName": "Chris",
+      "player": "Chris"
+    },
+    {
+      "number": 20,
+      "submittedName": "Almog",
+      "player": "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5",
+      "displayName": "Almog Dash"
+    },
+    {
+      "number": 21,
+      "submittedName": "Andre",
+      "player": "Andre"
+    },
+    {
+      "number": 22,
+      "submittedName": "johny",
+      "player": "Johny"
+    },
+    {
+      "number": 23,
+      "submittedName": "Ronan (Omar’s +1)",
+      "player": "Ronan",
+      "position": "ST",
+      "startingStars": 3,
+      "initialElo": 1000,
+      "duels": false,
+      "roleAssignment": "Random temporary position approved by user on 2026-12-12"
+    },
+    {
+      "number": 24,
+      "submittedName": "Nikita",
+      "player": "Nikita"
+    },
+    {
+      "number": 25,
+      "submittedName": "Vadym",
+      "player": "Vadim"
+    },
+    {
+      "number": 26,
+      "submittedName": "@pac",
+      "player": "Paolo"
+    },
+    {
+      "number": 27,
+      "submittedName": "Elsio",
+      "player": "Elsio",
+      "position": "GK/CB/CM",
+      "startingStars": 3,
+      "initialElo": 1000,
+      "duels": false,
+      "roleAssignment": "User-specified",
+      "fantasyPosition": "GK"
+    },
+    {
+      "number": 28,
+      "submittedName": "Constantin (Elsio’s +1)",
+      "player": "Constantin",
+      "position": "CB",
+      "startingStars": 3,
+      "initialElo": 1000,
+      "duels": false,
+      "roleAssignment": "Random temporary position approved by user on 2026-12-12"
+    }
+  ],
+  "notes": [
+    "Davide is Davide Polli. Almog reuses the existing Almog Dash account-linked card; Vadym reuses Vadim.",
+    "Steve Alex is not on this updated list.",
+    "Four new roster-only players; no team assignments, match results or Elo adjustments to existing players.",
+    "December 13: Raul and Abdi withdrawn; Alessandro and Paolo (@pac) replace them. Teams not assigned."
+  ],
+  "kickoffAt": "2026-12-13T15:00:00+01:00"
+}
