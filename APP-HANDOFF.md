@@ -193,6 +193,10 @@ For `GA` team/MVP/results/stats/Elo work, read `docs/WEEKLY-MATCHDAY.md` and use
 
 The mobile Home banner and More → Install app adapt to iPhone/iPad, Android, Samsung Internet and embedded browsers. Two icon-based pickers select iOS/Android, then a supported browser, initialized from detection. Each guide has three compact steps with bold tap targets, including iPhone Chrome’s Share → View More → Add to Home Screen flow and a Safari fallback hint. Native installation is offered only after `beforeinstallprompt` and a user tap. Standalone/appinstalled detection hides installation entries; it cannot detect every installation from a regular browser tab. Dismissal is stored in `ga-install-dismissed`; More remains available. Offline state prevents the native install action. No account or Fantasy state is changed.
 
+## Johny Elo correction — 13 December
+
+Owner approved setting Johny to 775 (not a match-result adjustment). Ratings Worker constructor applies `APPLY_JOHNY_775_20261213` once, with key `elo-correction:2026-12-13:johny-775:v1`. The atomic audit stores the original Johny record for rollback, the new record, revision and timestamp. Preserve that marker and flag on future deploys; later Duel changes must survive. No dated lineups, historical Elo, Fantasy prices or kickoff snapshots are rewritten. `checks/johny-rating-correction.test.mjs` verifies isolation and one-time behavior. Deployment status is recorded in `deployment.json`.
+
 ## Known issues and unfinished work
 
 - The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.

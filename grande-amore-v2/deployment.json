@@ -25,7 +25,7 @@
     "kickoffAt": "2026-12-13T15:00:00+01:00",
     "status": "scheduled"
   },
-  "ratingsServiceVersion": "9b4568da-4fc9-4c45-b341-a848ff6fc2e3",
+  "ratingsServiceVersion": "98013314-9a71-4005-a175-715116852c80",
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
@@ -85,5 +85,15 @@
     "iPhoneChromePath": "Share \u2192 View More \u2192 Add to Home Screen",
     "compactSteps": 3,
     "boldTapTargets": true
+  },
+  "previousRatingsServiceVersion": "9b4568da-4fc9-4c45-b341-a848ff6fc2e3",
+  "johnyEloCorrection": {
+    "date": "2026-12-13",
+    "targetElo": 775,
+    "oneTimeKey": "elo-correction:2026-12-13:johny-775:v1",
+    "flag": "APPLY_JOHNY_775_20261213",
+    "sourceCommit": "03b7cea",
+    "status": "Deployed; activation on next ratings-object request; live audit verification pending",
+    "preserves": "Other players, calibration state, votes, archived match ratings, Fantasy prices and kickoff snapshots"
   }
 }
