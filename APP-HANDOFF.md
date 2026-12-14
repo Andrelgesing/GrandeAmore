@@ -222,6 +222,16 @@ For rollback, an earlier code deployment does not undo scores. Preserve the priv
 
 Official market values are frozen pending the owner’s price-policy decision. Do not invoke historical `settleRound` for official fixtures, because that routine also changes prices. Main verification may still be blocked externally by Cloudflare error 1010; deployment versions, bindings and synthetic runtime/browser checks remain verifiable through the management API/local tests.
 
+## Official market activation — 14 December
+
+Owner approved applying the performance price policy to the reported December 13 results, including the still-partial scorer reports. `fantasy/market.mjs` applies `performance-v1`: expected points = 4 × real matches; change = 5% × (base official Fantasy points − expected) / expected, capped at ±5%, rounded to €0.01M within the cap. Base points use the most offensive eligible position and exclude captain multipliers. Goalkeepers stay free; absent players keep their price. Existing cash, squads, transfers, capture prices and historical-test records are preserved.
+
+`officialMarkets[date]` stores the complete original price baseline, revision/fingerprint and changes. Repeated publication is a no-op. A corrected revision recomputes from that same baseline and replaces only the fixture’s official price-history entry, rather than compounding the percentage. A correction predating a later applied market fixture is blocked until its downstream baselines are explicitly reconciled. Do not edit the recorded baseline. Pricing is independent of coach capture availability; coach scoring still requires the immutable kickoff snapshot.
+
+Private `official_result_audits` backups now distinguish scores/market stages in their revision keys, so a market-only publication followed by restored/available scoring captures retains separate recovery copies. Owner-first deployment remains required. These rules supersede the earlier market-freeze notes above. The first active feed revision is `2026-12-14-market-v1`.
+
+HQ’s Total team value is owned-player current market value plus unspent cash. My Team and Market continue to show Budget left. Market gains/losses change the value of holdings without charging/refunding the cash balance. Other coaches’ private squads and balances remain redacted.
+
 ## Known issues and unfinished work
 
 - The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.

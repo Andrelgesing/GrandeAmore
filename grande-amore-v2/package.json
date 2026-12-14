@@ -10,7 +10,7 @@
     "build": "python3 build.py",
     "build:production": "python3 build.py --production",
     "dev": "python3 serve.py",
-    "test": "node --test checks/auth-handoff.test.mjs checks/duel-count.test.mjs checks/fantasy-engine.test.mjs checks/gleb-ratings-migration.test.mjs checks/legacy-redirect.test.mjs checks/main-launch.test.mjs checks/profile-api.test.mjs checks/sunday-roster.test.mjs checks/dec13-team-draft.test.mjs checks/install.test.mjs checks/johny-rating-correction.test.mjs checks/dec13-results.test.mjs checks/duel-policy.test.mjs checks/official-scoring.test.mjs",
+    "test": "node --test checks/auth-handoff.test.mjs checks/duel-count.test.mjs checks/fantasy-engine.test.mjs checks/gleb-ratings-migration.test.mjs checks/legacy-redirect.test.mjs checks/main-launch.test.mjs checks/profile-api.test.mjs checks/sunday-roster.test.mjs checks/dec13-team-draft.test.mjs checks/install.test.mjs checks/johny-rating-correction.test.mjs checks/dec13-results.test.mjs checks/duel-policy.test.mjs checks/official-scoring.test.mjs checks/official-market.test.mjs",
     "test:runtime": "vitest run",
     "deploy:preview": "wrangler deploy --config wrangler.jsonc",
     "deploy:production": "wrangler deploy --config wrangler.production.jsonc"

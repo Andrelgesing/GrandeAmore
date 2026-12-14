@@ -34,7 +34,7 @@ export function applyOfficialFixture(state,players,fixture,capture){
   coach.history.push({round:fixture.id,...result,lineup:structuredClone(lineup),official:true,provisional:fixture.provisional,fixtureRevision:fixture.revision});
   entries.push({coach:coach.id,points:result.points});
  }
- next.officialResults={...(next.officialResults||{}),[fixture.date]:{revision:fixture.revision,fingerprint,provisional:fixture.provisional,marketValues:'frozen',entries}};
+ next.officialResults={...(next.officialResults||{}),[fixture.date]:{revision:fixture.revision,fingerprint,provisional:fixture.provisional,marketValues:fixture.marketValues||'frozen',entries}};
  next.revision=(next.revision||0)+1;
  return {state:next,changed:true,status:'published'};
 }

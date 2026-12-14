@@ -3,7 +3,7 @@ export const OFFICIAL_FIXTURES = [
   {
     "id": "2026-12-13",
     "date": "2026-12-13",
-    "revision": "2026-12-14-contributions-v1",
+    "revision": "2026-12-14-market-v1",
     "approvedAt": "2026-12-14T17:36:38.990290+00:00",
     "participants": [
       "Andre",
@@ -126,7 +126,7 @@ export const OFFICIAL_FIXTURES = [
     "cleanSheetPoints": 8,
     "scoringPosition": "most-offensive-v1",
     "provisional": true,
-    "marketValues": "frozen",
-    "note": "Reported contributions are partial: 16 goals and 20 assists. Scores can be revised when further reports are confirmed; market values remain unchanged."
+    "marketValues": "performance-v1",
+    "note": "Reported contributions are partial: 16 goals and 20 assists. Scores can be revised when further reports are confirmed; market values use the approved capped performance policy and remain provisional."
   }
 ];

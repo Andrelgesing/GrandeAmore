@@ -1,3 +1,4 @@
+import {applyOfficialMarket} from '../fantasy/market.mjs';
 import {OFFICIAL_FIXTURES} from '../fantasy/official-data.js';
 import {applyOfficialFixture} from '../fantasy/official.mjs';
 import {UPCOMING} from '../upcoming.js';
@@ -10,17 +11,18 @@ export class FantasyLeague extends DurableObject {
  read(){const row=this.sql.exec('SELECT data FROM league_state WHERE id=1').toArray()[0];let state=row?JSON.parse(row.data):{...E.initialState(PLAYERS),revision:0};if((state.startingBudget??100000000)<E.RULES.budget){state=E.upgradeBudget(state);state.revision++;this.write(state);}if(state.lineupMode!=='automatic'){state=E.enableAutomaticLineups(state);state.revision++;this.write(state);}this.players=[...new Map([...PLAYERS,...(state.extraPlayers||[])].map(p=>[p.id,p])).values()];for(const p of this.players)if(!Object.hasOwn(state.prices,p.id))state.prices[p.id]=p.positions.includes('GK')?0:E.initialPrice(p.elo);return state;}
  write(state){this.sql.exec('INSERT INTO league_state(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',JSON.stringify(state));}
  view(state,user){return {...state,automaticCapture:this.captureView(user),readyLineupCount:state.coaches.filter(c=>!E.lineupErrors(c,this.players).length).length,active:'player:'+user.player,shared:true,admin:user.admin,roundsMode:'historical-test',officialPublication:this.officialStatus(state),coaches:state.coaches.map(c=>c.playerId===user.player?c:{id:c.id,name:c.name,playerId:c.playerId,cash:0,squad:[],publicValue:c.cash+E.squadValue(state,c),history:c.history.map(h=>({round:h.round,points:h.points,official:Boolean(h.official),provisional:Boolean(h.provisional)})),locked:c.locked?{round:c.locked.round}:null}),priceHistory:state.priceHistory.map(h=>({round:h.round,changes:h.changes})),settlements:state.settlements.map(s=>({id:s.id,entries:s.entries}))};}
- officialStatus(state){const fixture=OFFICIAL_FIXTURES.find(f=>f.date===this.fixture.date);if(!fixture)return null;return {date:fixture.date,revision:fixture.revision,status:state.officialResults?.[fixture.date]?.revision===fixture.revision?'published':'missing-capture',provisional:fixture.provisional,marketValues:'frozen'};}
+ officialStatus(state){const fixture=OFFICIAL_FIXTURES.find(f=>f.date===this.fixture.date);if(!fixture)return null;return {date:fixture.date,revision:fixture.revision,status:state.officialResults?.[fixture.date]?.revision===fixture.revision?'published':'missing-capture',provisional:fixture.provisional,marketValues:state.officialMarkets?.[fixture.date]?.policy||'frozen'};}
  publishOfficial(state){
   if(state.competition!=='live')return state;
   for(const fixture of OFFICIAL_FIXTURES){
    const row=this.sql.exec('SELECT data FROM fixture_captures WHERE fixture=?',fixture.date).toArray()[0];
    const capture=row?JSON.parse(row.data):null;
    const result=applyOfficialFixture(state,this.players,fixture,capture);
-   if(!result.changed)continue;
+   const market=applyOfficialMarket(result.state,this.players,fixture);
+   if(!result.changed&&!market.changed)continue;
    // Atomic, private recovery copy BEFORE modifying any official history.
-   this.sql.exec('INSERT OR IGNORE INTO official_result_audits(fixture,revision,data) VALUES(?,?,?)',fixture.date,fixture.revision,JSON.stringify({fixture:fixture.date,revision:fixture.revision,beforeState:state,captureDate:capture.date,capturedAt:capture.capturedAt,approvedInput:fixture,at:Date.now()}));
-   this.write(result.state);state=result.state;
+   this.sql.exec('INSERT OR IGNORE INTO official_result_audits(fixture,revision,data) VALUES(?,?,?)',fixture.date,fixture.revision+':'+(result.changed?'scores':'')+(market.changed?'+market':''),JSON.stringify({fixture:fixture.date,revision:fixture.revision,beforeState:state,captureDate:capture?.date||null,capturedAt:capture?.capturedAt||null,approvedInput:fixture,at:Date.now()}));
+   this.write(market.state);state=market.state;
   }
   return state;
  }
