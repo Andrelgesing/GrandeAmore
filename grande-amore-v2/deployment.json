@@ -1,8 +1,8 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "b80ce6d8-598a-4843-86e5-d7193e419ef6",
-  "publishedAt": "2026-12-13",
+  "versionId": "90e112c8-028b-486f-9cec-5263a8447bc1",
+  "publishedAt": "2026-12-14",
   "productionBindings": [
     "Existing SquadAccounts",
     "Existing FantasyLeague",
@@ -25,7 +25,7 @@
     "kickoffAt": "2026-12-13T15:00:00+01:00",
     "status": "scheduled"
   },
-  "ratingsServiceVersion": "fc63554a-48e5-460f-b7cd-815a0cabfb95",
+  "ratingsServiceVersion": "d8ed3a8e-5822-46ea-8b12-5696f12b6604",
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
@@ -42,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "1a1f100d-edf7-40a3-a36c-1f92c32bf57b",
+  "previousVersionId": "b80ce6d8-598a-4843-86e5-d7193e419ef6",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -86,7 +86,7 @@
     "compactSteps": 3,
     "boldTapTargets": true
   },
-  "previousRatingsServiceVersion": "98013314-9a71-4005-a175-715116852c80",
+  "previousRatingsServiceVersion": "fc63554a-48e5-460f-b7cd-815a0cabfb95",
   "johnyEloCorrection": {
     "date": "2026-12-13",
     "targetElo": 775,
@@ -132,5 +132,37 @@
     "ranking": "Stats Elo requires >4 season MP; Show top 10/20/40; only latest tournament deltas annotated",
     "fantasySettlement": false,
     "serviceWorkerRelease": "release-18"
+  },
+  "duels": {
+    "sourceCommit": "4399fad",
+    "baseK": 8,
+    "equalEstablishedPlayerAward": 4,
+    "calibrationK": [
+      64,
+      32,
+      8
+    ],
+    "calibrationPreserved": true,
+    "matchdaysThrough": "2026-12-13",
+    "eligibility": "Exclude otherwise-active players only when exactly one matchday AND no saved/profile photo; earlier exclusions retained except repeat-attendee returnees",
+    "returning": [
+      "Dejan",
+      "Chris",
+      "Martin",
+      "Yahya",
+      "Raul",
+      "Ahmed"
+    ],
+    "oneDayNoSavedPhoto": [
+      "Ado",
+      "Alex (Samuel)",
+      "Frederik",
+      "Ikhsan",
+      "Christoph"
+    ],
+    "livePhotos": "Ratings Worker reads public profiles via existing SquadAccounts namespace when needed; never trusts photo claims in vote body",
+    "votesAndRatingsPreserved": true,
+    "serviceWorkerRelease": "release-19",
+    "verification": "Live K, versions, existing bindings, migration flags and schedules verified via Cloudflare API; 72 tests, 23 runtime tests, desktop/phone pool and photo refresh checks passed"
   }
 }
