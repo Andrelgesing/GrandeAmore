@@ -1,7 +1,7 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "85c66dbc-12b4-43a4-89a5-f916a91306f7",
+  "versionId": "981e91a5-0a46-462e-b196-4a500e4f73e5",
   "publishedAt": "2026-12-14",
   "productionBindings": [
     "Existing SquadAccounts",
@@ -42,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "90e112c8-028b-486f-9cec-5263a8447bc1",
+  "previousVersionId": "85c66dbc-12b4-43a4-89a5-f916a91306f7",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -183,5 +183,18 @@
     "deduplication": "versioned fixture result; corrections replace only that date official entries; historical test points retained",
     "serviceWorkerRelease": "release-20",
     "verification": "75 unit tests, 25 local runtime tests, desktop/phone signed-in synthetic scoring and league views passed. Deployments and original bindings verified via Cloudflare management API. Live coach totals not independently readable because of Cloudflare 1010."
+  },
+  "fantasyPointDisplay": {
+    "sourceCommit": "c99d5f5",
+    "myTeam": "Base player points on pitch and owned-player list; captain excluded from badges; captured official team total retained",
+    "matchday": "Participation, team-result, goal, assist and clean-sheet point components plus captain multiplier",
+    "vadimExample": {
+      "participation": 6,
+      "teamResult": 7,
+      "total": 13
+    },
+    "scoringChanged": false,
+    "serviceWorkerRelease": "release-21",
+    "verification": "75 unit tests and desktop/phone signed-in synthetic UI checks passed; live deployment verified via management API"
   }
 }
