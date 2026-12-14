@@ -1,3 +1,4 @@
+import "../duel-policy.js";
 import december13Input from "../assets/teams/2026-12-13/elo-input.json" with { type: "json" };
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -476,9 +477,9 @@ seed["Christoph"] = { elo: 1e3, legendary: false };
 seed["Othon"] = { elo: 1e3, legendary: false };
 seed.Gleb = { elo: 1e3, legendary: false };
 var substituteNames = /* @__PURE__ */ new Set(["Dejan", "Valentin", "Milan", "Mohamed", "@Fabien Vjaceslavs", "Manuel", "Chris", "Marco", "Martin", "David", "Yahya", "Vasilis", "Raul", "Carlo", "Leo", "Ahmad", "Mauro", "3rd GK", "Omar Johny", "Leandro", "Ahmed", "Wesam", "Luka", "Omar B", "Cedo", "Ali K", "Saad", "Inca"]);
-var duelEligible = /* @__PURE__ */ __name2((name) => Object.hasOwn(seed, name) && name !== "@~\u2744\uFE0F" && !substituteNames.has(name), "duelEligible");
+var duelEligible = (name, hasLivePhoto = false) => (Object.hasOwn(seed, name) || isAccountPlayer(name)) && globalThis.GrandeAmoreDuelPolicy.eligible(name, hasLivePhoto);
 var isAccountPlayer = /* @__PURE__ */ __name2((name) => typeof name === "string" && /^pilot-player-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(name), "isAccountPlayer");
-var calibrationK = /* @__PURE__ */ __name2((rating, baseK = 16) => (rating.calibrationDuels ?? 10) < 3 ? 64 : (rating.calibrationDuels ?? 10) < 10 ? 32 : baseK, "calibrationK");
+var calibrationK = /* @__PURE__ */ __name2((rating, baseK = 8) => (rating.calibrationDuels ?? 10) < 3 ? 64 : (rating.calibrationDuels ?? 10) < 10 ? 32 : baseK, "calibrationK");
 var calibrationMigration = "elo-calibration:v1";
 var archivePrefix = "elo-snapshot:";
 var archiveBaseline = "elo-archive-baseline";
@@ -912,7 +913,14 @@ var Rankings = class {
       return new Response("Invalid JSON", { status: 400 });
     }
     const { winner, loser, id } = vote;
-    if (!(duelEligible(winner) || isAccountPlayer(winner)) || !(duelEligible(loser) || isAccountPlayer(loser)) || winner === loser || typeof id !== "string" || !/^[a-zA-Z0-9-]{16,80}$/.test(id)) return new Response("Invalid vote", { status: 400 });
+    if (typeof winner !== "string" || typeof loser !== "string" || winner === loser || typeof id !== "string" || !/^[a-zA-Z0-9-]{16,80}$/.test(id)) return new Response("Invalid vote", { status: 400 });
+    const needsPhoto = [winner, loser].filter(name => !duelEligible(name) && duelEligible(name, true));
+    let profiles = {};
+    if (needsPhoto.length && this.env.ACCOUNTS) {
+      try { profiles = (await this.env.ACCOUNTS.getByName("grande-amore-pilot").run("", "state", {})).profiles || {}; }
+      catch { return new Response("Player photos unavailable; retry shortly", { status: 503 }); }
+    }
+    if (![winner, loser].every(name => duelEligible(name, Boolean(profiles[name]?.photo)))) return new Response("Invalid vote", { status: 400 });
     return this.ctx.storage.transaction(async (tx) => {
       const previous = await tx.get("vote:" + id);
       const ratings = await tx.get("ratings");
@@ -921,7 +929,7 @@ var Rankings = class {
         if (previous.winner !== winner || previous.loser !== loser) return new Response("Conflicting vote", { status: 409 });
         return Response.json({ ratings, revision: await tx.get("revision") || 0 });
       }
-      const k = Number(this.env.ELO_K || 16);
+      const k = Number(this.env.ELO_K || 8);
       const beforeWinner = ratings[winner].elo, beforeLoser = ratings[loser].elo;
       const winnerK = calibrationK(ratings[winner], k), loserK = calibrationK(ratings[loser], k);
       const upset = 1 - 1 / (1 + 10 ** ((beforeLoser - beforeWinner) / 400));

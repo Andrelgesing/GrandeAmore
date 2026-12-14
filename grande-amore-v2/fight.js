@@ -1,5 +1,13 @@
 const arenas = ['neon-city', 'sunset-rooftop', 'mountain-temple', 'moonlit-docks'];
-const duelPlayers = players.filter(player => player.name !== '@~❄️' && !substituteNames.has(player.name) && !duelExcludedNames.has(player.name));
+function displayDuelPlayer(player) {
+ const display = globalThis.localCardProfile?.(player) ?? player;
+ return { ...display, photo: display.photo || globalThis.GrandeAmoreDuelPolicy.policy.photos[servicePlayerName(player.name)] || null };
+}
+function isDuelCandidate(player) {
+ const id = servicePlayerName(player.name);
+ return globalThis.GrandeAmoreDuelPolicy.eligible(id, Boolean(displayDuelPlayer(player).photo));
+}
+const duelPlayers = players.filter(isDuelCandidate);
 const arena = document.querySelector('#fight-arena');
 const options = document.querySelector('#fight-options');
 const skipFight = document.querySelector('#fight-skip');
@@ -73,7 +81,7 @@ function nextFight() {
     button.type = 'button';
     button.className = 'fighter';
     button.setAttribute('aria-pressed', 'false');
-    const display = globalThis.localCardProfile?.(player) ?? player;
+    const display = displayDuelPlayer(player);
     button.setAttribute('aria-label', `Vote for ${display.name}`);
     button.disabled = !sharedReady;
     const portrait = document.createElement('div');
@@ -100,9 +108,9 @@ function nextFight() {
 }
 function calibrationK(player) {
   const count = player.calibrationDuels ?? 10;
-  return count < 3 ? 64 : count < 10 ? 32 : 16;
+  return count < 3 ? 64 : count < 10 ? 32 : 8;
 }
-function eloPoints(winner, loser, k = 16) {
+function eloPoints(winner, loser, k = 8) {
   const expected = 1 / (1 + 10 ** ((loser - winner) / 400));
   return Math.round(k * (1 - expected));
 }
@@ -113,19 +121,24 @@ function applyShared(data) {
  if (data.tournamentAdjustments) tournamentEloAdjustments = displayPlayerRecords(data.tournamentAdjustments);
  applyRatings(data.ratings);
 }
+function syncDuelPlayers() {
+ const next = players.filter(player => isDuelCandidate(player) && (!fightApi || !player.name.startsWith('pilot-player-') || ratingState[player.name]));
+ const changed = next.length !== duelPlayers.length || next.some((player, index) => player !== duelPlayers[index]);
+ if (changed) { duelPlayers.splice(0, duelPlayers.length, ...next); previousPair = ''; }
+ if (pair.some(player => !duelPlayers.includes(player)) && !saving && !submitted) nextFight();
+}
+addEventListener('club-profiles-updated', syncDuelPlayers);
 function applyRatings(updates) {
  updates = displayPlayerRecords(updates);
  ratingState = updates;
  for (const player of players) {
   if (!updates[player.name]) continue;
-  if (fightApi && player.name.startsWith('pilot-player-') && !duelExcludedNames.has(player.name) && !duelPlayers.includes(player)) {
-   duelPlayers.push(player);
-  }
   player.elo = updates[player.name].elo;
   player.calibrationDuels = updates[player.name].calibrationDuels ?? 10;
   player.rating = starsFromElo(player.elo);
   player.status = updates[player.name].legendary ? 'Legendary' : null;
  }
+ syncDuelPlayers();
  renderPlayerGrid(); renderMvp();
 }
 let syncing = false;

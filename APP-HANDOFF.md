@@ -80,6 +80,7 @@ Cloudflare account ID is recorded in Wrangler configs. Resource names/IDs are co
 | `grande-amore-pilot` | `ACCOUNTS` | Own `SquadAccounts`; existing migration tag `v1` |
 | `grande-amore-pilot` | `LIVE_RANKINGS`, `LIVE_RATINGS` | `Rankings` DO and service in `grande-amore-ratings` |
 | `grande-amore-ratings` | `RANKINGS` | Own original `Rankings` SQLite class; existing migration tag `v1` |
+| `grande-amore-ratings` | `ACCOUNTS` | Existing `SquadAccounts` in `grande-amore-pilot`; read-only public-photo lookup for Duel eligibility |
 
 Main vars: `APP_ORIGIN` is the fixed main URL and `PUBLIC_APP=1`. `config.js` also recognizes the exact main hostname for live club UI; a new hostname requires explicit origin/config/OAuth work.
 
@@ -200,6 +201,10 @@ Owner approved setting Johny to 775 (not a match-result adjustment). Ratings Wor
 ## December 13 results and Elo
 
 Dated `assets/teams/2026-12-13/results.json` and `elo-input.json` preserve approved results and frozen pre-kickoff revision 3360. Final Elo per player: Team 2 +30, Team 4 +10, Team 3 −10, Team 1 −30, explicitly overriding the standard formula. `APPLY_TOURNAMENT_20261213` applies once under `tournament:2026-12-13:placement`, after the separate Johny-to-775 correction. Audit includes before/after live ratings, revisions, initializations, frozen input, calculation, final awards and season points. Keep both dated markers and all prior migration flags. Ranking annotations use only the latest tournament awards, not Johny’s manual reset. Stats ranking requires >4 season MP and cycles 10/20/40; other player lists remain complete. All 28 attendees gain 3 MP and their team’s 7/5/4/0 season points. Goals, assists and MVP remain pending. Existing figures and kickoff snapshots remain frozen. This does not settle Fantasy or change any saved Fantasy prices, squads or points.
+
+## Duel policy — 14 December
+
+Regular Duel K is now 8 (equal-rating established players ±4), prospective only. Calibration stays K=64 for the first 3 Duels, K=32 through Duel 10, then K=8; existing counters and vote records are preserved. Browser preview and live defaults match. `duel-policy.js` is shared by the browser and ratings Worker, with distinct attendance-day counts through December 13 and saved photo fallbacks. Exclude an otherwise active player only when they have exactly one recorded matchday AND no photo. For that group the server checks uploaded photos through the existing account namespace; client-supplied photo claims are ignored. Previously excluded repeat attendees restored: Dejan, Chris, Martin, Yahya, Raul, Ahmed. Other earlier exclusions remain; roster/substitute labels and season eligibility are independent of this Duel pool. Update/review policy attendance when adding a future fixture; its consistency test detects stale counts. No Elo, calibration, votes, awards, Fantasy data or archives are reset by changing K or the pool.
 
 ## Known issues and unfinished work
 
