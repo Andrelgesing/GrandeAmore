@@ -12,5 +12,5 @@ export default defineConfig({
    }
   }
  })],
- test:{include:['checks/fantasy-server.test.mjs','checks/mvp-server.test.mjs']}
+ test:{include:['checks/fantasy-server.test.mjs','checks/mvp-server.test.mjs','checks/official-server.test.mjs']}
 });

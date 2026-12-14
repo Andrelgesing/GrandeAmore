@@ -25,8 +25,86 @@
       "eloDelta": 10
     }
   ],
-  "goals": [],
-  "assists": [],
+  "goals": [
+    [
+      "Davide Polli",
+      3
+    ],
+    [
+      "Nikita",
+      2
+    ],
+    [
+      "Loay",
+      2
+    ],
+    [
+      "gabi",
+      2
+    ],
+    [
+      "Baraa",
+      2
+    ],
+    [
+      "Iacob",
+      2
+    ],
+    [
+      "Gleb",
+      1
+    ],
+    [
+      "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5",
+      1
+    ],
+    [
+      "Giorgios",
+      1
+    ]
+  ],
+  "assists": [
+    [
+      "Alexandre",
+      3
+    ],
+    [
+      "Loay",
+      3
+    ],
+    [
+      "Iacob",
+      3
+    ],
+    [
+      "Davide Polli",
+      2
+    ],
+    [
+      "Nikita",
+      2
+    ],
+    [
+      "gabi",
+      2
+    ],
+    [
+      "Giorgios",
+      2
+    ],
+    [
+      "Gleb",
+      1
+    ],
+    [
+      "Enil",
+      1
+    ],
+    [
+      "Baraa",
+      1
+    ]
+  ],
   "contributionsPending": true,
   "mvpPending": true,
   "eloRule": "owner-approved-override",
@@ -60,5 +138,10 @@
     "gabi": 10,
     "Ali": 10
   },
-  "note": "Owner-approved +30/+10/-10/-30 in finishing order. Johny correction to 775 precedes his -30. No MVP or scorer records supplied."
+  "note": "Owner-reported goals and assists (Mykyta = Nikita). 16 goals and 20 assists reported, so totals remain provisional. AlexG has 2 confirmed clean sheets at 8 points each. Existing season points, MP and Elo awards are unchanged.",
+  "cleanSheets": {
+    "AlexG": 2
+  },
+  "cleanSheetPoints": 8,
+  "contributionStatus": "partial"
 }

@@ -51,6 +51,8 @@ const november15Assists = [["Davide Polli", 5], ["Mostafa", 4], ["Iacob", 3], ["
 // Reported contributions from the 6 December polls.
 const december6Goals = [['Shahrom', 4], ['Loay', 2], ['Baraa', 2], ['fabian', 2], ['Jack', 1], ['Ali', 1]];
 const december6Assists = [['Loay', 3], ['fabian', 3], ['Shahrom', 1]];
+const december13Goals = [["Davide Polli", 3], ["Nikita", 2], ["Loay", 2], ["gabi", 2], ["Baraa", 2], ["Iacob", 2], ["Gleb", 1], ["pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5", 1], ["Giorgios", 1]];
+const december13Assists = [["Alexandre", 3], ["Loay", 3], ["Iacob", 3], ["Davide Polli", 2], ["Nikita", 2], ["gabi", 2], ["Giorgios", 2], ["Gleb", 1], ["Enil", 1], ["Baraa", 1]];
 function combinedContributions(...fixtures) {
  const totals = new Map();
  for (const entries of fixtures) for (const [name, count] of entries) totals.set(name, (totals.get(name) || 0) + count);
@@ -61,22 +63,23 @@ function renderContributions(selector, contributions, unit, limit = 10) {
  const list = document.querySelector(selector);
  list.replaceChildren();
  for (const [name, count] of [...contributions].sort((a, b) => b[1] - a[1]).slice(0, limit)) {
-  const player = players.find(player => player.name === name);
+  const player = players.find(player => player.name === name) || {name, position: name === 'pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5' ? 'CB/CM/ST' : '', rating: 2.5, photo: name === 'pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5' ? 'assets/teams/2026-12-13/almog-dash-profile.jpg' : null};
+  const display = globalThis.localCardProfile?.(player) || player;
   const row = document.createElement('div');
   row.className = `goal-row player-card ${cardStyle(player)}`;
   const portrait = document.createElement('span'); portrait.className = 'goal-photo';
-  if (player.photo) {
-   const image = document.createElement('img'); image.src = player.photo; image.alt = ''; image.loading = 'lazy'; if (player.name === 'fabian') portrait.setAttribute('data-current-mvp', '');
+  if (display.photo) {
+   const image = document.createElement('img'); image.src = display.photo; image.alt = ''; image.loading = 'lazy'; if (player.name === 'fabian') portrait.setAttribute('data-current-mvp', '');
     portrait.append(image);
   } else portrait.textContent = name.slice(0, 1).toUpperCase();
-  const label = document.createElement('span'); label.className = 'goal-name'; label.textContent = name;
+  const label = document.createElement('span'); label.className = 'goal-name'; label.textContent = display.name === 'pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5' ? 'Almog Dash' : display.name;
   const score = document.createElement('span'); score.className = 'goal-count'; score.textContent = `${count} ${unit}${count === 1 ? '' : 's'}`;
   row.append(portrait, label, score); list.append(row);
  }
 }
 function renderGoals() {
- renderContributions('#goals-list', combinedContributions(tournamentGoals, currentTournamentGoals, october25Goals, november1Goals, november8Goals, november15Goals, december6Goals), 'goal', contributionLimits.goals);
- renderContributions('#assists-list', combinedContributions(tournamentAssists, currentTournamentAssists, october25Assists, november1Assists, november8Assists, november15Assists, december6Assists), 'assist', contributionLimits.assists);
+ renderContributions('#goals-list', combinedContributions(tournamentGoals, currentTournamentGoals, october25Goals, november1Goals, november8Goals, november15Goals, december6Goals, december13Goals), 'goal', contributionLimits.goals);
+ renderContributions('#assists-list', combinedContributions(tournamentAssists, currentTournamentAssists, october25Assists, november1Assists, november8Assists, november15Assists, december6Assists, december13Assists), 'assist', contributionLimits.assists);
 }
 for (const key of ['goals', 'assists']) {
  const toggle = document.querySelector(`#${key}-toggle`);
@@ -89,3 +92,5 @@ for (const key of ['goals', 'assists']) {
 }
 renderGoals();
 document.addEventListener('ratings-updated', renderGoals);
+
+addEventListener("club-profiles-updated", renderGoals);
