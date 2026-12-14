@@ -1,7 +1,7 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "981e91a5-0a46-462e-b196-4a500e4f73e5",
+  "versionId": "dcbfd8df-ae2a-4cb9-9e33-bc82a59a93e9",
   "publishedAt": "2026-12-14",
   "productionBindings": [
     "Existing SquadAccounts",
@@ -14,7 +14,7 @@
   "pwa": "standalone",
   "wrangler": "4.171.1",
   "appVersion": "2.0.0",
-  "fantasy": "Provisional official December 13 points from stored kickoff captures; captain 1.5x; most-offensive eligible position; confirmed GK clean sheets; market values frozen; historical test points kept separately",
+  "fantasy": "Provisional official scores and performance-based market updates from approved facts; market corrections use original prices; historical test points kept separately",
   "authServiceVersion": "e83c2689-d760-40fa-968d-3562921cbab3",
   "profiles": "Uploaded photos shared across Matches and Fantasy; own-card editing and first-sign-in linking preserved",
   "upcomingMatch": "2026-12-13; 28 final attendees; four approved teams and captains displayed; kickoff unchanged at 15:00 Vienna",
@@ -29,7 +29,7 @@
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
-  "previewStorageVersion": "2b847966-8a69-4d99-a70b-dc2a98f4a8fe",
+  "previewStorageVersion": "1627f784-1c16-4b63-8a59-f6617040db5c",
   "previousAppForwarding": "Automatic on next online page load; ?legacy=1 preserves exports",
   "appIcon": "Original green GA/FC icon; fresh URLs for manifest, iPhone and browser",
   "fantasyTeamCounts": "Public fixture endpoint returns aggregate total, complete and incomplete saved teams",
@@ -42,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "85c66dbc-12b4-43a4-89a5-f916a91306f7",
+  "previousVersionId": "981e91a5-0a46-462e-b196-4a500e4f73e5",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -59,7 +59,7 @@
     "storageOwnerRedeployed": false,
     "serviceWorkerRelease": "release-13"
   },
-  "previousPreviewStorageVersion": "79e2ed36-35fe-4339-8c24-e377204e782c",
+  "previousPreviewStorageVersion": "2b847966-8a69-4d99-a70b-dc2a98f4a8fe",
   "mvpVoting": {
     "poll": "mvp-2026-12-13",
     "open": true,
@@ -177,7 +177,7 @@
     },
     "scoringPosition": "most-offensive eligible Fantasy position",
     "captainMultiplier": 1.5,
-    "marketValues": "frozen; prices, cash and price history unchanged",
+    "marketValues": "performance-v1; capped \u00b15%; goalkeeper/absent prices and cash unchanged",
     "source": "immutable kickoff fixture_captures only; no snapshot means no retrospective entry",
     "backup": "private official_result_audits row stores previous league_state atomically before each official revision",
     "deduplication": "versioned fixture result; corrections replace only that date official entries; historical test points retained",
@@ -196,5 +196,24 @@
     "scoringChanged": false,
     "serviceWorkerRelease": "release-21",
     "verification": "75 unit tests and desktop/phone signed-in synthetic UI checks passed; live deployment verified via management API"
+  },
+  "marketPricing": {
+    "sourceCommit": "e554608",
+    "policy": "performance-v1",
+    "fixture": "2026-12-13",
+    "revision": "2026-12-14-market-v1",
+    "provisional": true,
+    "formula": "5% * (base official points - 4*matchesPlayed) / (4*matchesPlayed), capped \u00b15%",
+    "roundingEUR": 10000,
+    "captainBonusExcluded": true,
+    "absentPlayersUnchanged": true,
+    "goalkeepersFree": true,
+    "cashAndSnapshotsPreserved": true,
+    "corrections": "Recompute from stored original fixture baselines; one official price-history record per date. Corrections older than later applied markets require explicit reconciliation.",
+    "recovery": "Private pre-publication league-state backups retained separately for scores/market stages",
+    "hqMetric": "Total team value = owned-player market value + unspent budget",
+    "otherMetrics": "My Team and Market keep Budget left",
+    "serviceWorkerRelease": "release-22",
+    "verification": "77 unit tests, 25 runtime tests and phone/desktop metric/market UI checks passed; deployments and unchanged bindings verified via management API. Live individual prices not independently readable because of Cloudflare 1010."
   }
 }
