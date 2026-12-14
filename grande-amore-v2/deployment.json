@@ -1,7 +1,7 @@
 {
   "url": "https://grande-amore-app.andrelgesing.workers.dev",
   "worker": "grande-amore-app",
-  "versionId": "dcbfd8df-ae2a-4cb9-9e33-bc82a59a93e9",
+  "versionId": "ad3078d1-3d26-4355-9c29-b858ab1e6351",
   "publishedAt": "2026-12-14",
   "productionBindings": [
     "Existing SquadAccounts",
@@ -25,11 +25,11 @@
     "kickoffAt": "2026-12-13T15:00:00+01:00",
     "status": "scheduled"
   },
-  "ratingsServiceVersion": "d8ed3a8e-5822-46ea-8b12-5696f12b6604",
+  "ratingsServiceVersion": "d0c5c1f0-dc3a-4b3f-ae5c-f4b1d675adbf",
   "liveClubRatings": true,
   "legacyRedirectCommit": "9eadc0c7a569428c5add55c18a74c356baad98e2",
   "fallbackUrl": "https://andrelgesing.github.io/GrandeAmore/?legacy=1",
-  "previewStorageVersion": "1627f784-1c16-4b63-8a59-f6617040db5c",
+  "previewStorageVersion": "5cfc4163-e2da-4f81-877a-e6501cf363bc",
   "previousAppForwarding": "Automatic on next online page load; ?legacy=1 preserves exports",
   "appIcon": "Original green GA/FC icon; fresh URLs for manifest, iPhone and browser",
   "fantasyTeamCounts": "Public fixture endpoint returns aggregate total, complete and incomplete saved teams",
@@ -42,7 +42,7 @@
   },
   "partialTeams": "Kickoff stores holdings and prices; filled positions score, empty positions zero; market updates apply to all owned players",
   "fantasyAccountEntry": "Shared Google sign-in and My profile dialog, matching main club header",
-  "previousVersionId": "981e91a5-0a46-462e-b196-4a500e4f73e5",
+  "previousVersionId": "dcbfd8df-ae2a-4cb9-9e33-bc82a59a93e9",
   "teamsPublished": {
     "date": "2026-12-13",
     "teams": 4,
@@ -59,7 +59,7 @@
     "storageOwnerRedeployed": false,
     "serviceWorkerRelease": "release-13"
   },
-  "previousPreviewStorageVersion": "2b847966-8a69-4d99-a70b-dc2a98f4a8fe",
+  "previousPreviewStorageVersion": "1627f784-1c16-4b63-8a59-f6617040db5c",
   "mvpVoting": {
     "poll": "mvp-2026-12-13",
     "open": true,
@@ -86,7 +86,7 @@
     "compactSteps": 3,
     "boldTapTargets": true
   },
-  "previousRatingsServiceVersion": "fc63554a-48e5-460f-b7cd-815a0cabfb95",
+  "previousRatingsServiceVersion": "d8ed3a8e-5822-46ea-8b12-5696f12b6604",
   "johnyEloCorrection": {
     "date": "2026-12-13",
     "targetElo": 775,
@@ -198,12 +198,12 @@
     "verification": "75 unit tests and desktop/phone signed-in synthetic UI checks passed; live deployment verified via management API"
   },
   "marketPricing": {
-    "sourceCommit": "e554608",
-    "policy": "performance-v1",
+    "sourceCommit": "25a8abe67dd187dd09d5355ef41a2fe912497096",
+    "policy": "performance-elo-v1",
     "fixture": "2026-12-13",
-    "revision": "2026-12-14-market-v1",
+    "revision": "2026-12-14-market-elo-v1",
     "provisional": true,
-    "formula": "5% * (base official points - 4*matchesPlayed) / (4*matchesPlayed), capped \u00b15%",
+    "formula": "5% * (base official points - expected) / expected, capped \u00b15%; expected = matchesPlayed * clamp(4 + (frozen pre-match Elo - 1000)/200, 2, 8)",
     "roundingEUR": 10000,
     "captainBonusExcluded": true,
     "absentPlayersUnchanged": true,
@@ -213,7 +213,23 @@
     "recovery": "Private pre-publication league-state backups retained separately for scores/market stages",
     "hqMetric": "Total team value = owned-player market value + unspent budget",
     "otherMetrics": "My Team and Market keep Budget left",
-    "serviceWorkerRelease": "release-22",
-    "verification": "77 unit tests, 25 runtime tests and phone/desktop metric/market UI checks passed; deployments and unchanged bindings verified via management API. Live individual prices not independently readable because of Cloudflare 1010."
+    "serviceWorkerRelease": "release-23",
+    "verification": "82 unit tests, 25 runtime tests and phone/desktop synthetic checks passed. Three deployment versions and existing bindings/settings verified through Cloudflare management API. Live HTTP remains blocked by Cloudflare error 1010.",
+    "previousPolicy": "performance-v1",
+    "ratingRevision": 3360
+  },
+  "legendaryPolicy": {
+    "sourceCommit": "25a8abe67dd187dd09d5355ef41a2fe912497096",
+    "currentEloThreshold": 1350,
+    "permanent": [
+      "Shahrom",
+      "Giorgios",
+      "Inca"
+    ],
+    "auditKey": "legendary-policy:2026-12-14:v1",
+    "status": "Deployed; status normalization runs on next ratings-object activation; live read blocked by Cloudflare 1010.",
+    "eloAmountsChanged": false,
+    "archivesAndVotesPreserved": true,
+    "serviceWorkerRelease": "release-23"
   }
 }
