@@ -136,7 +136,7 @@ function applyRatings(updates) {
   player.elo = updates[player.name].elo;
   player.calibrationDuels = updates[player.name].calibrationDuels ?? 10;
   player.rating = starsFromElo(player.elo);
-  player.status = updates[player.name].legendary ? 'Legendary' : null;
+  player.status = globalThis.GrandeAmoreLegendaryPolicy.isLegendary(player.name,player.elo) ? 'Legendary' : null;
  }
  syncDuelPlayers();
  renderPlayerGrid(); renderMvp();
@@ -180,7 +180,7 @@ async function submitFight(index) {
    const updates = { ...ratingState };
    for (const [player, delta] of [[winner, winnerPoints], [loser, -loserPoints]]) {
     const elo = player.elo + delta;
-    updates[player.name] = { elo, legendary: player.status === 'Legendary' || starsFromElo(elo) === 5, calibrationDuels: Math.min(10, (player.calibrationDuels ?? 10) + 1) };
+    updates[player.name] = { elo, legendary: globalThis.GrandeAmoreLegendaryPolicy.isLegendary(player.name,elo), calibrationDuels: Math.min(10, (player.calibrationDuels ?? 10) + 1) };
    }
    localStorage.setItem('ga-v2-sandbox-ratings', JSON.stringify(updates));
    applyRatings(updates);

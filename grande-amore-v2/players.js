@@ -135,7 +135,7 @@ const players = roster.map(([name, position, elo, photo = null, status = null, t
   calibrationDuels: ratingState[name]?.calibrationDuels ?? 10,
   name, title, position, ...(position.split('/').length>2?{cardPositions:position.split('/')}:{ }), primaryPosition: position.split('/')[0], secondaryPosition: position.split('/')[1] || null,
   elo: Number.isFinite(ratingState[name]?.elo) ? ratingState[name].elo : elo, rating: starsFromElo(Number.isFinite(ratingState[name]?.elo) ? ratingState[name].elo : elo), photo,
-  status: ratingState[name]?.legendary || starsFromElo(Number.isFinite(ratingState[name]?.elo) ? ratingState[name].elo : elo) === 5 ? 'Legendary' : status, rosterOrder: index,
+  status: globalThis.GrandeAmoreLegendaryPolicy.isLegendary(name,Number.isFinite(ratingState[name]?.elo) ? ratingState[name].elo : elo) ? 'Legendary' : null, rosterOrder: index,
   // Stable playful scores, chosen randomly once per page load.
   stats: customJokeStats[name] || [0, 1].map(offset => ({ label: jokes[(index * 2 + offset) % jokes.length], rating: 1 + Math.floor(Math.random() * 5) }))
 })).sort((a, b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)));

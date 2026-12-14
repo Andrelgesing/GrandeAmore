@@ -3,7 +3,7 @@ export const OFFICIAL_FIXTURES = [
   {
     "id": "2026-12-13",
     "date": "2026-12-13",
-    "revision": "2026-12-14-market-v1",
+    "revision": "2026-12-14-market-elo-v1",
     "approvedAt": "2026-12-14T17:36:38.990290+00:00",
     "participants": [
       "Andre",
@@ -126,7 +126,39 @@ export const OFFICIAL_FIXTURES = [
     "cleanSheetPoints": 8,
     "scoringPosition": "most-offensive-v1",
     "provisional": true,
-    "marketValues": "performance-v1",
-    "note": "Reported contributions are partial: 16 goals and 20 assists. Scores can be revised when further reports are confirmed; market values use the approved capped performance policy and remain provisional."
+    "marketValues": "performance-elo-v1",
+    "note": "Reported contributions are partial: 16 goals and 20 assists. Scores can be revised when further reports are confirmed; market values use the approved capped performance policy and remain provisional.",
+    "preMatchElo": {
+      "Andre": 1366,
+      "Alessandro": 1000,
+      "Chris": 1042,
+      "Omar": 827,
+      "Enil": 1418,
+      "Johny": 929,
+      "Ronan": 1000,
+      "AlexG": 1335,
+      "Giorgios": 1262,
+      "Darius": 1075,
+      "Iacob": 1014,
+      "Teodor": 1137,
+      "Gleb": 869,
+      "Vadim": 889,
+      "Elsio": 1000,
+      "Nikita": 1235,
+      "Constantin": 1000,
+      "Alexandre": 1103,
+      "Luc": 1002,
+      "pilot-player-dad61ee5-4951-4ca4-b7dd-faf4e557f6d5": 909,
+      "Davide Polli": 1332,
+      "Damien": 938,
+      "Baraa": 1138,
+      "Paolo": 775,
+      "Loay": 1322,
+      "Hay": 1128,
+      "gabi": 1178,
+      "Ali": 1102
+    },
+    "ratingRevision": 3360,
+    "expectedPointsRule": "elo-v1"
   }
 ];

@@ -1,3 +1,4 @@
+import "../legendary-policy.js";
 import "../duel-policy.js";
 import december13Input from "../assets/teams/2026-12-13/elo-input.json" with { type: "json" };
 var __defProp = Object.defineProperty;
@@ -832,6 +833,20 @@ var Rankings = class {
           changed = true;
           console.log(JSON.stringify({ event: "december13-tournament-elo", players: Object.keys(adjustments).length, johny: ratings.Johny.elo, revision: beforeRevision + 1 }));
         }
+        const legendaryChanges = {};
+        for (const [name,rating] of Object.entries(ratings)) {
+          const eligible = globalThis.GrandeAmoreLegendaryPolicy.isLegendary(name,rating.elo);
+          if (rating.legendary !== eligible) {
+            legendaryChanges[name] = {elo:rating.elo,before:rating.legendary,after:eligible};
+            rating.legendary = eligible;
+          }
+        }
+        const legendaryPolicyKey = "legendary-policy:2026-12-14:v1";
+        if (!await tx.get(legendaryPolicyKey)) await tx.put(legendaryPolicyKey, {threshold:1350,permanent:["Shahrom","Giorgios","Inca"],changes:legendaryChanges,at:Date.now()});
+        if (Object.keys(legendaryChanges).length) {
+          await tx.put("revision",(await tx.get("revision")||0)+1);
+          changed = true;
+        }
         if (changed) await tx.put("ratings", ratings);
         if (!calibrationEnabled) await tx.put(calibrationMigration, true);
         if (!await tx.get(archiveBaseline)) await tx.put(archiveBaseline, await snapshot(tx));
@@ -941,7 +956,7 @@ var Rankings = class {
       for (const name of [winner, loser]) {
         if ((ratings[name].calibrationDuels ?? 10) < 10) ratings[name].calibrationDuels++;
       }
-      for (const name of [winner, loser]) ratings[name].legendary ||= ratings[name].elo >= 1350;
+      for (const name of [winner, loser]) ratings[name].legendary = globalThis.GrandeAmoreLegendaryPolicy.isLegendary(name,ratings[name].elo);
       const revision = (await tx.get("revision") || 0) + 1;
       await tx.put("revision", revision);
       await tx.put("ratings", ratings);

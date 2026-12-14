@@ -13,7 +13,7 @@ def copy_asset(source, destination):
     Path(destination).write_bytes(Path(source).read_bytes())
     return destination
 
-FILES = ['duel-policy.js','index.html','app.css','app.js','account.js','profile.js','upcoming.js','team-assignments.js','club.js','weekly-mvp.js','weekly-mvp.css','config.js','seed.js','players.js','goals.js','matches.js','season.js','fight.js','match-archive.css','manifest.webmanifest','player-placeholder.svg','service-worker.js','_headers','robots.txt']
+FILES = ['legendary-policy.js','duel-policy.js','index.html','app.css','app.js','account.js','profile.js','upcoming.js','team-assignments.js','club.js','weekly-mvp.js','weekly-mvp.css','config.js','seed.js','players.js','goals.js','matches.js','season.js','fight.js','match-archive.css','manifest.webmanifest','player-placeholder.svg','service-worker.js','_headers','robots.txt']
 for name in FILES:
     copy_asset(ROOT / name, DIST / name)
 for name in ['templates','icons','players','arenas','assets','fantasy']:

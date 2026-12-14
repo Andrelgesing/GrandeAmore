@@ -232,6 +232,14 @@ Private `official_result_audits` backups now distinguish scores/market stages in
 
 HQ’s Total team value is owned-player current market value plus unspent cash. My Team and Market continue to show Budget left. Market gains/losses change the value of holdings without charging/refunding the cash balance. Other coaches’ private squads and balances remain redacted.
 
+## Elo-aware market and current Legendary status — 14 December
+
+The active market policy is now `performance-elo-v1`, feed revision `2026-12-14-market-elo-v1`. This supersedes the fixed four-point expectation above. Expected points per real match = clamp(4 + (pre-match Elo − 1000) / 200, 2, 8), multiplied by real matches played. December 13 uses the immutable published lineup Elo at revision 3360, copied to the public official feed, never current Duel ratings. The ±5% limit, €0.01M rounding, most-offensive scoring role, free goalkeepers and unchanged absent players/cash remain. Replacing the earlier market revision recalculates from its stored original baseline, not already adjusted prices. No Elo or match-result awards are replayed. Saved kickoff snapshots remain unchanged.
+
+`legendary-policy.js` is shared by browser and ratings Worker. Legendary requires current Elo >=1350, except Shahrom, Giorgios and Inca, who are permanently Legendary. This supersedes earlier lifetime-honor behavior. Player cards and public-profile projections derive status from current Elo; stale saved Legendary flags cannot override it. The ratings constructor normalizes only current status flags and stores the original changed flags privately at `legendary-policy:2026-12-14:v1`; Elo, calibration counters, votes, dated awards and archived snapshots are preserved. Future Duels can both award and remove the status at the threshold. Historical figures retain their original dated appearance.
+
+Deploy reconciled ratings first, then Fantasy storage owner, then main. No account-service deployment or binding/migration changes are needed. Cache release 23 includes the shared policy. Unit/runtime and phone/desktop synthetic checks cover threshold crossings, permanent exceptions, frozen expectations and original-price recalculation.
+
 ## Known issues and unfinished work
 
 - The current homepage also has an anonymous matchday MVP poll. Read `grande-amore-v2/docs/MVP-VOTING.md`. Its new `MVP` binding is a separate `MvpPoll` class owned by the preview Worker, with additive migration tag `mvp-v1`. Preserve it along with the existing Fantasy/login storage. The new poll does not use or replace the old sign-in MVP votes.

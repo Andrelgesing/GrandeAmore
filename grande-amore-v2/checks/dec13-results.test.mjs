@@ -25,7 +25,7 @@ test('approved awards apply once after Johny correction and retain previous audi
 });
 test('season adds exactly 3 MP and approved points for all 28 identities, without invented contributions',()=>{
  const ctx=vm.createContext({RATINGS_API:'',localStorage:{getItem:()=>null}});
- vm.runInContext(read('players.js').split('const grid =')[0],ctx);
+ vm.runInContext(read('legendary-policy.js'),ctx);vm.runInContext(read('players.js').split('const grid =')[0],ctx);
  vm.runInContext(read('goals.js').split('const contributionLimits')[0],ctx);
  vm.runInContext(read('matches.js').split('function renderMatches')[0],ctx);
  vm.runInContext(read('season.js').split('function renderSeason')[0],ctx);
